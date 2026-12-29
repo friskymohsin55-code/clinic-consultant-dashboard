@@ -2253,7 +2253,7 @@ showScreen("overview");
       if(typeof showToast==="function")showToast("Upload rejected (demo): sirf PDF/JPG/PNG/DOCX, max 10 MB.");
       return;
     }
-    uploads.unshift({name:name,mb:mb,status:"Scan: clean (demo) · Status: uploaded by consultant (demo, synthetic) · Approval pending"});
+    uploads.unshift({name:name,mb:mb,status:"Scan: clean (demo) · Status: uploaded by consultant · Published in guide (demo, synthetic)"});
     renderUploads();
     if(typeof showToast==="function")showToast("Consultant upload demo: file list mein add ho gayi");
     if(typeof addAudit==="function")addAudit("#1769e8","Consultant upload (demo)",name+" · "+mb+" MB · scan clean (demo)");
