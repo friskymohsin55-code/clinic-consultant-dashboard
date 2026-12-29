@@ -842,10 +842,10 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
           <div class="gcal-ic">31</div>
           <div style="flex:1;min-width:240px">
             <h2>Google Calendar</h2>
-            <div class="sub" id="gcalStatus">Status: <b>Not connected (demo)</b> — asal Google Calendar connection Syed ke go ahead par hoga. Koi asal credentials nahi maange ya store kiye jate.</div>
-            <div class="chatbot-note" style="margin-top:6px">Yehi calendar patient app / chatbot se connect hoga. Consultant jo din <b>day off</b> mark karega, patient chatbot/app us din appointment book nahi karega — availability isi calendar se aayegi. Chatbot integration abhi hold hai; ye sirf dashboard design/demo state hai.</div>
+            <div class="sub" id="gcalStatus">Status: <b>BLOCKED — live calendar API check ho raha hai…</b> Demo/fake calendar data istemal nahi hoga.</div>
+            <div class="chatbot-note" style="margin-top:6px">Yehi calendar patient app / chatbot se connect hoga. Consultant jo din <b>day off</b> mark karega, patient chatbot/app us din appointment book nahi karega — availability isi calendar se aayegi. Day-off API se mark hoga taake chatbot ko wohi shared calendar mile.</div>
           </div>
-          <button class="connect-btn" id="gcalBtn">Connect Google Calendar (Demo)</button>
+          <button class="connect-btn" id="gcalBtn">Check Live Calendar</button>
         </div>
       </div>
       <div class="split">
@@ -1876,8 +1876,8 @@ $("gcalBtn").addEventListener("click",function(){
     addAudit("#1769e8","Google Calendar connected (demo state)",CONSULTANT+" · synthetic only, asal connection go ahead par");
     showToast("Google Calendar demo state: Connected (synthetic). Asal connection Syed ke go ahead par hoga.");
   }else{
-    $("gcalStatus").innerHTML="Status: <b>Not connected (demo)</b> — asal Google Calendar connection Syed ke go ahead par hoga. Koi asal credentials nahi maange ya store kiye jate.";
-    this.textContent="Connect Google Calendar (Demo)";this.classList.remove("off");
+    $("gcalStatus").innerHTML="Status: <b>BLOCKED — live calendar API check ho raha hai…</b> Demo/fake calendar data istemal nahi hoga.";
+    this.textContent="Check Live Calendar";this.classList.remove("off");
     addAudit("#64748b","Google Calendar disconnected (demo state)",CONSULTANT);
     showToast("Google Calendar demo state: disconnected.");
   }
@@ -2286,6 +2286,20 @@ showScreen("overview");
   if(sv)sv.addEventListener("click",function(){processUpload("synthetic-guide.pdf",212*1024);});
   if(se)se.addEventListener("click",function(){processUpload("synthetic-program.exe",512*1024);});
   if(sb)sb.addEventListener("click",function(){processUpload("synthetic-large-guide.pdf",11*1048576);});
+})();
+</script>
+<script>
+(function(){var tok="";try{tok=sessionStorage.getItem("CLINIC_DASHBOARD_API_TOKEN")||"";}catch(e){}
+function hdr(){return tok?{Authorization:"Bearer "+tok}:{}}
+window.__calLive=false;
+function blocked(m){var el=document.getElementById("gcalStatus");if(el)el.innerHTML="Status: <b style='color:#b91c1c'>BLOCKED</b> — "+m+" Demo/fake data par wapas nahi jaya jayega.";}
+function check(){fetch("/api/calendar/status",{headers:hdr()}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+ if(j&&(j.live_verified||j.status==="live_verified"||j.ok)){window.__calLive=true;var el=document.getElementById("gcalStatus");if(el)el.innerHTML="Status: <b>Live calendar connected</b> · Asia/Karachi · shared with patient chatbot.";}
+ else blocked("live calendar credentials/API host par available nahi.");
+}).catch(function(){blocked("calendar API reachable nahi / credentials host par nahi.");});}
+document.addEventListener("DOMContentLoaded",check);
+var b=document.getElementById("gcalBtn");if(b)b.addEventListener("click",function(e){e.stopImmediatePropagation();check();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#dayOffConfirm,#dayOffRemove");if(t&&!window.__calLive){e.preventDefault();e.stopPropagation();blocked("day-off API se hi mark hoga; live API blocked hai.");if(window.showToast)showToast("BLOCKED: live calendar API available nahi — day-off demo mein mark nahi hua.");}},true);
 })();
 </script>
 </body>
