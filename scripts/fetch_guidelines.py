@@ -1,4 +1,4 @@
-import json,re,urllib.request,datetime
+import json,re,urllib.request,urllib.parse,datetime
 SOURCES=[("ESC","https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines"),("ACC/AHA (JACC)","https://professional.heart.org/en/guidelines-and-statements/guideline-publication-schedule")]
 def fetch(url):
  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 ClinicGuidelines/1.0"})
@@ -13,6 +13,16 @@ for src,url in SOURCES:
   if "guideline" in title.lower() and 25<len(title)<220 and re.search(r'20(2[3-9]|3\d)',title):
    if href.startswith("/"): href=re.match(r'https://[^/]+',url).group(0)+href
    items.append({"title":title,"source":src,"url":href,"year":re.search(r'20\d\d',title).group(0)})
+
+# AHA/ACC fallback via Europe PMC (AHA site returns 403 to bots)
+try:
+ q=urllib.parse.quote('TITLE:"Guideline" AND (ACC OR AHA) AND FIRST_PDATE:[2023-01-01 TO 2026-12-31]')
+ d=json.loads(fetch(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={q}&format=json&pageSize=25"))
+ for r in d["resultList"]["result"]:
+  t=r.get("title","").strip()
+  if not t.startswith("Expression of Concern") and "Joint Committee on Clinical Practice Guidelines" in t and r.get("doi"):
+   items.append({"title":t,"source":"ACC/AHA","url":"https://doi.org/"+r["doi"],"year":str(r.get("pubYear",""))})
+except Exception as e: print("AHA fallback failed",e)
 seen=set();out=[]
 for i in items:
  k=i["title"].lower()
