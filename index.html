@@ -303,15 +303,269 @@ body.locked .app{visibility:hidden}
 .connect-btn{background:#1769e8;color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
 .connect-btn.off{background:#eef1f5;color:#33475f}
 @media(max-width:820px){.cal-day{min-height:64px;padding:6px}.cal-day small{font-size:10px}}
+/* Compact responsive pass — mobile / tablet / laptop / PC (Syed 29 Dec: page too big) */
+html{-webkit-text-size-adjust:100%}
+body{font-size:15px;overflow-x:hidden}
+img,svg{max-width:100%}
+.sidebar{width:202px;flex-basis:202px;padding:16px 12px 12px}
+.app.collapsed .sidebar{margin-left:-202px}
+.logo{margin-bottom:12px}.logo .cross{width:44px;height:44px;margin-bottom:7px}
+.logo h2{font-size:14px}.logo h2 span{font-size:16.5px}
+.profile{padding-bottom:12px;margin-bottom:12px}
+.avatar{width:104px;height:136px;border-radius:14px;margin-bottom:8px}
+.profile b{font-size:15px}.profile small{font-size:12px}
+.menu{gap:3px}.menu a{font-size:14px;padding:9px 10px;gap:9px;border-radius:9px}
+.menu a svg{width:18px;height:18px;flex-basis:18px}
+.logout{margin-top:14px}
+.secure{padding:11px;font-size:12.5px;border-radius:12px}.secure svg{width:24px;height:24px}
+.main{padding:16px 18px 24px;max-width:1520px;margin:0 auto;width:100%}
+header{gap:12px}header h1{font-size:24px}header p{font-size:14px}
+.head-right{gap:14px}.datetime{font-size:13.5px;padding-right:14px}
+.online{font-size:13px;padding:7px 13px}.bell svg{width:24px;height:24px}
+.chatbot-note{margin-top:10px;padding:9px 13px;font-size:13px}
+.stats{gap:11px;margin:14px 0 12px}
+.stat{padding:13px 13px 11px;gap:10px;border-radius:12px}
+.stat .ic{width:37px;height:37px;flex-basis:37px}.stat .ic svg{width:35px;height:35px}
+.stat h3{font-size:14.5px}.stat .num{font-size:24px}.stat small{font-size:12.5px}
+.panels,.ov-grid,.split{gap:13px}.ov-grid,.split{margin-top:13px}
+.panel{border-radius:12px}.panel-pad{padding:14px}.panel-pad h2{font-size:17px}
+.inbox-head{padding:12px 14px 4px;gap:9px}.inbox-head h2{font-size:18px}
+.search{min-width:190px;padding:7px 12px}.chips{padding:8px 14px 11px;gap:6px}
+.chip{padding:6px 12px;font-size:13px}
+table{font-size:13px}th{font-size:12.5px;padding:8px 10px}td{padding:10px}
+.inbox-foot{padding:12px 14px;font-size:13px}
+.details-head{padding:11px 14px}.details-head h2{font-size:17px}
+.patient-line{padding:12px 14px 9px;gap:11px}.p-avatar{width:46px;height:46px;flex-basis:46px}
+.patient-line h3{font-size:16.5px}.lifecycle{padding:0 14px 10px}
+.tabs{padding:4px 14px 0}.tab{padding:8px 14px;font-size:13.5px}
+.viewer-area{padding:11px 14px 4px;gap:11px}.sheet-wrap{max-height:380px;padding:11px}
+.sheet{padding:16px 18px;min-height:300px}
+.action-btn{padding:9px 11px;font-size:13.5px;margin-bottom:7px}
+.tab-panel{padding:13px 14px}.note-area{padding:10px 14px 14px}
+.chart{height:152px;gap:10px}.cal-day{min-height:72px;padding:7px 8px}
+.login-card{width:390px;padding:26px 26px 22px}.login-card h2{font-size:21px}
+@media(max-width:1280px){.stats{grid-template-columns:repeat(3,1fr)}.ov-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){
+ .sidebar{width:178px;flex-basis:178px}.app.collapsed .sidebar{margin-left:-178px}
+ .avatar{width:88px;height:115px}.main{padding:14px}
+ .panels,.ov-grid,.split{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}.viewer-area{grid-template-columns:1fr 180px}
+ header h1{font-size:22px}
+}
+@media(max-width:820px){
+ .app{flex-direction:column}
+ .sidebar{width:100%;flex:none;height:auto;position:static;padding:12px}
+ .app.collapsed .sidebar{display:none}
+ .logo{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:10px}
+ .logo .cross{width:38px;height:38px;margin:0}
+ .profile{display:flex;align-items:center;gap:12px;text-align:left;padding-bottom:10px;margin-bottom:10px}
+ .avatar{width:58px;height:76px;margin:0;border-radius:11px}
+ .menu{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch}
+ .menu a{white-space:nowrap;padding:9px 11px}
+ .logout{margin-top:8px}.secure{margin-top:10px;padding:9px}
+ .main{padding:13px 12px 22px}header{flex-wrap:wrap}
+ header h1{font-size:21px}header p{font-size:13.5px}
+ .head-right{margin-left:0;width:100%;gap:11px;flex-wrap:wrap}
+ .datetime{border-right:0;padding-right:0}
+ .stats,.ov-stats{grid-template-columns:repeat(2,1fr)}
+ .viewer-area{grid-template-columns:1fr}.kv{grid-template-columns:1fr}
+ .search{min-width:0;flex:1 1 180px;margin-left:0}
+ .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .chip{white-space:nowrap}
+ .table-wrap table{min-width:660px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto}.tab{white-space:nowrap}
+ .patient-line{flex-wrap:wrap}.received{border-left:0;padding-left:0;text-align:left;margin-left:0}
+ .cal-grid{gap:5px}.cal-day{min-height:58px;padding:5px}.cal-day .dnum{font-size:14px}
+ .notif-panel{position:fixed;left:12px;right:12px;top:12px;width:auto}
+ .toast{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media(max-width:520px){
+ body{font-size:14.5px}.main{padding:11px 10px 20px}
+ header h1{font-size:19.5px}.online{padding:6px 11px;font-size:12.5px}
+ .stats,.ov-stats,.analytics{grid-template-columns:1fr}
+ .stat{padding:12px}.stat .num{font-size:22px}
+ .search{flex-basis:100%}.inbox-head h2{font-size:16.5px}
+ .lifecycle span{min-width:100%}
+ .sheet{padding:13px}.sheet .meta b{min-width:88px}
+ .login-overlay{padding:12px}.login-card{padding:21px 18px 18px}
+ .modal-overlay{padding:12px}.modal{padding:17px}
+ .save-btn{width:100%;justify-content:center;min-height:48px}
+ .cal-day small{font-size:9.5px}.chart{height:132px;gap:7px}
+}
+@media(pointer:coarse){.menu a,.chip,.tab,.pages button,.view-btn,.cal-nav button{min-height:40px}}
+/* Sidebar stays visible, scrolls inside itself to the bottom (Syed 29 Dec) */
+.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:99px}
+.sidebar>*{flex-shrink:0}
+.logo{margin-bottom:9px}.logo .cross{width:38px;height:38px}
+.avatar{width:86px;height:112px}
+.profile{padding-bottom:9px;margin-bottom:9px}
+.menu a{padding:7.5px 10px}
+.secure{padding:9px}
+@media(max-width:820px){.sidebar{position:static;height:auto;overflow:visible}.avatar{width:58px;height:76px}}
+/* Sidebar proper alignment — icon/label/badge one line (Syed via Pari 29 Dec) */
+.menu a{display:grid;grid-template-columns:20px 1fr auto;align-items:center;column-gap:9px;min-height:36px;line-height:1.2;white-space:nowrap;font-size:13px}
+.menu a svg{width:18px;height:18px;justify-self:center;flex:none}
+.menu a .badge{justify-self:end;min-width:20px;text-align:center}
+@media(max-width:820px){.menu a{grid-template-columns:18px auto auto;min-height:38px}.menu a .ml{overflow:visible}}
+
+/* Add/remove list + guides + notification/message demo (Syed approved 29 Dec) */
+.warn-box{background:#fff7e6;border:1px solid #f2c14e;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
+.ok-box{background:#e9f7f1;border:1px solid #7fc9ae;color:#075e43;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
+.info-box{background:#eef4fd;border:1px solid #b9d2f2;color:#23456e;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
+.demo-btn{border:1px solid var(--line,#d7e0ea);background:#fff;border-radius:9px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#23456e}
+.demo-btn.primary{background:#0a8a5f;border-color:#0a8a5f;color:#fff}
+.demo-btn:disabled{opacity:.45;cursor:not-allowed}
+.counts-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.counts-strip .citem{background:#fff;border:1px solid var(--line,#d7e0ea);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#475569}
+.counts-strip .citem b{display:block;font-size:18px;color:#16324f}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.guide-card{background:#fff;border:1px solid var(--line,#d7e0ea);border-radius:12px;padding:13px 14px}
+.guide-card h3{margin:0 0 6px;font-size:15px}
+.guide-card p,.guide-card li{font-size:13px;line-height:1.55;color:#3c4c5e}
+.guide-card ol,.guide-card ul{margin:6px 0 0;padding-left:18px}
+details.guide-card summary{cursor:pointer;font-weight:800;font-size:15px;color:#16324f}
+.radio-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;font-size:13.5px;line-height:1.5}
+.radio-row input{margin-top:3px}
+.msg-bubble{background:#e9f7f1;border:1px solid #7fc9ae;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.scan-tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
+.scan-clean{background:#e9f7f1;color:#075e43}.scan-scanning{background:#fff7e6;color:#7a5200}
+.scan-rejected{background:#fdecec;color:#9c1c1c}.scan-failed{background:#f3e8fd;color:#5b21b6}
+.file-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.file-table td,.file-table th{border-bottom:1px solid #e6edf4;padding:6px 8px;text-align:left;vertical-align:top}
+@media(max-width:820px){.counts-strip .citem{flex:1 1 30%}}
+
+/* Pari fix round: held controls, modal clipping, toast overlap */
+.tab:disabled,.action-btn:disabled,.toolbar button:disabled{opacity:.45;cursor:not-allowed}
+.held-controls-note{display:none;background:#fdf0d3;border:1px solid #f0d48a;color:#7a5b12;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.55;margin:0 0 10px}
+.held-controls-note.show{display:block}
+.modal-overlay{align-items:flex-start;overflow-y:auto;padding:24px 20px}
+.modal{max-height:calc(100dvh - 48px);overflow-y:auto;margin:auto}
+.modal h2{margin-top:0;line-height:1.3}
+/* Toast top-center below header — never covers modal/action buttons or sidebar */
+.toast{right:auto;left:calc(50% + 120px);top:76px;bottom:auto;transform:translate(-50%,-12px);max-width:min(480px,calc(100vw - 280px));text-align:center;z-index:200;pointer-events:none}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){.toast{left:50%;right:auto;top:64px;bottom:auto;max-width:calc(100vw - 24px)}}
+#detailBody button:disabled,#detailBody input:disabled,#detailBody select:disabled,#detailBody textarea:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.modal-overlay{padding:12px}.modal{max-height:calc(100dvh - 24px)}}
 </style>
 </head>
 <body class="locked">
 
+<div id="gateway" style="position:fixed;inset:0;z-index:110;background:#071b35"><iframe title="Syed Mohsin Ali Clinic welcome" style="width:100%;height:100%;border:0;display:block" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#071b35&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Syed Mohsin Ali Clinic — care, trust and innovation.&quot;&gt;
+  &lt;title&gt;Syed Mohsin Ali Clinic | Welcome&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;:root{--navy:#071b35;--navy2:#0b2b50;--teal:#13c5c5;--teal2:#087f89;--ink:#102c4b;--muted:#52677e;--paper:#f4f9fc;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:&#x27;DM Sans&#x27;,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}.site-header{height:82px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:white;position:relative;z-index:5;border-bottom:1px solid rgba(19,197,197,.35)}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:52px;height:52px;display:grid;place-items:center}.brand-mark svg{width:100%;fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.brand-copy strong{display:block;font-family:Manrope,sans-serif;font-size:clamp(14px,1.55vw,20px);letter-spacing:.025em}.brand-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:.2em;color:#c8d8e7}.brand-copy i{font-style:normal;color:var(--teal);padding:0 4px}.header-tagline{font-family:Manrope,sans-serif;font-weight:700;font-style:italic;line-height:1.2;border-left:2px solid var(--teal);padding-left:20px;color:#e7f4ff;font-size:clamp(12px,1.3vw,17px)}.menu-toggle{display:none;background:none;border:0;padding:8px}.menu-toggle span{display:block;width:25px;height:2px;background:white;margin:5px}.mobile-nav{display:none}.hero{position:relative;overflow:hidden;min-height:610px;background:radial-gradient(ellipse at 73% 38%,#dff5ff 0,#c4e8f8 34%,#eaf5fa 70%,#f5f9fc 100%);padding:clamp(36px,5vw,70px) clamp(20px,6vw,90px) 46px}.hero:before{content:&quot;&quot;;position:absolute;width:55vw;height:55vw;max-width:780px;max-height:780px;left:-27vw;top:-15vw;border:18px solid rgba(19,197,197,.92);border-radius:50%;opacity:.9}.hero-glow{position:absolute;width:420px;height:420px;right:-180px;top:5%;border-radius:50%;background:rgba(17,139,174,.15);filter:blur(8px)}.ecg-line{position:absolute;right:4%;top:35%;width:38%;height:80px;opacity:.24;border-top:2px solid var(--teal2);transform:skewY(-2deg)}.hero-grid{position:relative;z-index:1;max-width:1250px;margin:auto;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(390px,1.1fr);align-items:center;gap:clamp(36px,6vw,90px)}.portrait-wrap{position:relative;max-width:490px;margin:auto;width:100%;isolation:isolate}.portrait-ring{position:absolute;inset:-13px 18px 12px -16px;border:5px solid var(--teal);border-radius:48% 48% 25% 25%;transform:rotate(-4deg);z-index:-1}.portrait{display:block;width:100%;height:clamp(390px,48vw,590px);object-fit:cover;object-position:center 28%;border-radius:48% 48% 22% 22%;box-shadow:0 22px 55px rgba(6,36,67,.22)}.portrait-caption{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(7,27,53,.9);color:white;border:1px solid rgba(19,197,197,.65);padding:9px 14px;border-radius:30px;font-size:9px;letter-spacing:.12em}.caption-dot{display:inline-block;width:7px;height:7px;background:var(--teal);border-radius:50%;margin-right:7px}.hero-content{max-width:620px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--teal2);display:flex;align-items:center;gap:10px}.eyebrow span{width:24px;height:2px;background:var(--teal2)}h1{font-family:Manrope,sans-serif;font-size:clamp(38px,5.1vw,68px);line-height:1.04;letter-spacing:-.045em;margin:15px 0 12px;color:var(--navy);font-weight:800}h1 em{font-style:normal;color:var(--teal2)}.role{font-size:clamp(14px,1.55vw,19px);font-weight:700;color:#1c6078;line-height:1.5}.role b{color:var(--teal2);padding:0 3px}.accent-rule{height:3px;width:100%;max-width:510px;margin:20px 0;background:linear-gradient(90deg,var(--teal),rgba(19,197,197,0))}.intro{max-width:550px;font-family:Manrope,sans-serif;font-size:clamp(17px,2vw,23px);font-weight:600;line-height:1.55;color:#233f60}.values{display:flex;gap:0;margin:27px 0 30px;max-width:510px}.value{flex:1;display:flex;align-items:center;gap:10px;padding:0 13px;border-right:1px solid rgba(8,127,137,.35)}.value:first-child{padding-left:0}.value:last-child{border:0}.value-icon{font-size:28px;line-height:1;color:var(--teal2);font-weight:800}.value strong{font-size:11px;line-height:1.35;color:#193c5e}.login-button{display:flex;align-items:center;justify-content:center;gap:15px;width:min(100%,430px);min-height:64px;padding:14px 22px;border-radius:50px;background:linear-gradient(105deg,#10bfc0,#08758d 48%,#092a50);border:2px solid #b5ffff;color:white;font-family:Manrope,sans-serif;font-size:clamp(14px,1.5vw,18px);font-weight:800;letter-spacing:.035em;box-shadow:0 10px 24px rgba(4,87,112,.24);transition:transform .2s,box-shadow .2s}.login-button:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(4,87,112,.3)}.lock{font-size:20px}.arrow{font-size:24px;margin-left:4px}.secure-note{display:flex;align-items:center;gap:9px;color:#355a78;font-size:12px;font-weight:700;margin:14px 0 0 10px}.secure-note span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#d6f6f2;color:#087f89}.footer-strip{background:var(--navy);color:white;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:25px clamp(20px,6vw,90px)}.footer-strip&gt;div{display:flex;justify-content:center;align-items:center;gap:13px;padding:7px 18px;border-right:1px solid rgba(19,197,197,.55)}.footer-strip&gt;div:last-child{border:0}.footer-icon{font-size:29px;color:var(--teal)}.footer-strip p{margin:0;display:grid;gap:3px}.footer-strip strong{font-size:12px}.footer-strip small{font-size:10px;color:#c5d5e4}.site-footer{text-align:center;background:#04142a;color:#91a9be;font-size:10px;padding:11px}
+@media(min-width:1500px){.hero{min-height:720px}.hero-grid{gap:100px}.portrait{height:630px}}
+@media(max-width:900px){.site-header{height:72px}.header-tagline{margin-left:auto;margin-right:24px}.hero{padding:40px 28px}.hero-grid{grid-template-columns:minmax(230px,.8fr) minmax(330px,1.2fr);gap:28px}.portrait{height:430px}.values{gap:0}.value{padding:0 8px}.value-icon{font-size:23px}.value strong{font-size:10px}.footer-strip{padding:20px 12px}.footer-strip&gt;div{padding:5px 9px}.footer-strip strong{font-size:11px}}
+@media(max-width:640px){.site-header{height:68px;padding:0 16px}.brand{gap:8px}.brand-mark{width:39px;height:39px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:8px;letter-spacing:.13em}.header-tagline{display:none}.menu-toggle{display:block}.mobile-nav{position:absolute;right:12px;top:60px;min-width:190px;padding:10px;background:var(--navy2);border:1px solid rgba(19,197,197,.4);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2)}.mobile-nav.open{display:grid}.mobile-nav a{padding:11px 12px;color:white;font-size:13px;border-radius:7px}.mobile-nav a:hover,.mobile-nav .nav-login{background:rgba(19,197,197,.16)}.hero{padding:30px 19px 35px}.hero:before{width:100vw;height:100vw;left:-65vw;top:0;border-width:12px}.hero-grid{display:flex;flex-direction:column;gap:27px}.portrait-wrap{max-width:310px}.portrait{height:350px;object-position:center 26%}.portrait-caption{font-size:8px;bottom:12px}.hero-content{text-align:center;width:100%}.eyebrow{justify-content:center;font-size:9px}.eyebrow span{width:17px}h1{font-size:clamp(36px,10vw,48px);margin-top:11px}.role{font-size:13px}.accent-rule{margin:15px auto}.intro{font-size:16px;line-height:1.5;margin:0 auto}.values{margin:22px auto 25px;max-width:390px}.value{flex-direction:column;gap:5px;text-align:center;padding:0 7px}.value-icon{font-size:25px}.value strong{font-size:9px}.login-button{margin:auto;min-height:58px;font-size:14px;gap:11px}.secure-note{justify-content:center;margin-left:0}.footer-strip{grid-template-columns:1fr;gap:0;padding:12px 22px}.footer-strip&gt;div{justify-content:flex-start;border-right:0;border-bottom:1px solid rgba(19,197,197,.35);padding:12px 10px}.footer-strip&gt;div:last-child{border:0}.footer-icon{width:38px;text-align:center}.footer-strip strong{font-size:12px}.footer-strip small{font-size:10px}}
+@media(min-width:641px) and (max-width:820px){.hero-grid{grid-template-columns: .85fr 1.15fr;gap:22px}.portrait{height:390px}.hero{padding:36px 22px}.eyebrow{font-size:9px}h1{font-size:clamp(34px,5vw,46px)}.intro{font-size:16px}.values{margin:20px 0}.value{flex-direction:column;text-align:center}.login-button{min-height:58px;font-size:14px}}
+@media(orientation:landscape) and (max-height:600px) and (min-width:641px){.hero{min-height:auto;padding-top:24px;padding-bottom:24px}.portrait{height:340px}.site-header{height:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* elegant compact + fit 100% laptop */
+.site-header{height:60px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:18px;letter-spacing:.06em}
+.hero{min-height:0;height:calc(100dvh - 60px - 64px);display:flex;align-items:center;padding:18px clamp(20px,6vw,90px)}
+.hero-grid{width:100%}
+.portrait{height:min(62dvh,500px)}.portrait-wrap{max-width:360px}
+h1{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(30px,3.6vw,48px);font-weight:700;margin:10px 0 8px}
+.intro{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(15px,1.5vw,19px);font-style:italic}
+.role{font-size:clamp(12px,1.2vw,15px)}.accent-rule{margin:14px 0}.values{margin:16px 0 18px}
+.login-button{min-height:50px;font-size:14px;width:min(100%,360px)}
+.footer-strip{height:64px;padding:10px clamp(20px,6vw,90px);align-items:center}
+.site-footer{display:none}
+@media(max-width:900px){.portrait{height:min(56dvh,430px)}}
+@media(max-width:640px){.hero{height:auto;min-height:calc(100dvh - 68px);padding:20px 18px 26px}.portrait{height:280px}.portrait-wrap{max-width:250px}h1{font-size:clamp(28px,9vw,38px)}.footer-strip{height:auto}}
+@media(max-height:700px) and (min-width:641px){.portrait{height:52dvh}h1{font-size:clamp(26px,3vw,40px)}.intro{font-size:15px}.values{margin:12px 0 14px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;site-header&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;#home&quot; aria-label=&quot;Syed Mohsin Ali Clinic home&quot;&gt;
+      &lt;span class=&quot;brand-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot;&gt;&lt;path d=&quot;M24 41S5 29 5 17C5 8 16 3 24 13 32 3 43 8 43 17c0 12-19 24-19 24Z&quot;/&gt;&lt;path d=&quot;M8 24h10l4-8 5 16 4-8h9&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class=&quot;brand-copy&quot;&gt;&lt;strong&gt;SYED MOHSIN ALI CLINIC&lt;/strong&gt;&lt;small&gt;CARE &lt;i&gt;•&lt;/i&gt; TRUST &lt;i&gt;•&lt;/i&gt; INNOVATION&lt;/small&gt;&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class=&quot;header-tagline&quot;&gt;Better care.&lt;br&gt;Healthier tomorrow.&lt;/div&gt;
+    &lt;button class=&quot;menu-toggle&quot; id=&quot;menuToggle&quot; aria-label=&quot;Open menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;nav class=&quot;mobile-nav&quot; id=&quot;mobileNav&quot;&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#values&quot;&gt;Our values&lt;/a&gt;&lt;a class=&quot;nav-login&quot; href=&quot;#login&quot;&gt;Consultant login&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main id=&quot;home&quot;&gt;
+    &lt;section class=&quot;hero&quot; id=&quot;about&quot;&gt;
+      &lt;div class=&quot;hero-glow&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ecg-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;hero-grid&quot;&gt;
+        &lt;div class=&quot;portrait-wrap&quot;&gt;
+          &lt;div class=&quot;portrait-ring&quot;&gt;&lt;/div&gt;
+          &lt;img class=&quot;portrait&quot; src=&quot;data:image/webp;base64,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&quot; alt=&quot;Portrait of Syed Mohsin Ali&quot;&gt;
+          &lt;div class=&quot;portrait-caption&quot;&gt;&lt;span class=&quot;caption-dot&quot;&gt;&lt;/span&gt; PERSONAL BRAND • CLINIC PORTAL&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;hero-content&quot;&gt;
+          &lt;p class=&quot;eyebrow&quot;&gt;&lt;span&gt;&lt;/span&gt; WELCOME TO OUR CLINIC PORTAL&lt;/p&gt;
+          &lt;h1&gt;SYED MOHSIN&lt;br&gt;&lt;em&gt;ALI CLINIC&lt;/em&gt;&lt;/h1&gt;
+          &lt;p class=&quot;role&quot;&gt;Healthcare Professional &lt;b&gt;|&lt;/b&gt; Clinical Care &amp;amp; Digital Health&lt;/p&gt;
+          &lt;div class=&quot;accent-rule&quot;&gt;&lt;/div&gt;
+          &lt;p class=&quot;intro&quot;&gt;Committed to professional healthcare, patient-centred service and smarter digital clinic experiences.&lt;/p&gt;
+          &lt;div class=&quot;values&quot; id=&quot;values&quot;&gt;
+            &lt;div class=&quot;value&quot;&gt;&lt;span class=&quot;value-icon&quot;&gt;♡&lt;/span&gt;&lt;strong&gt;Patient-first&lt;br&gt;care&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class=&quot;value&quot;&gt;&lt;span class=&quot;value-icon&quot;&gt;✓&lt;/span&gt;&lt;strong&gt;Trusted&lt;br&gt;service&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class=&quot;value&quot;&gt;&lt;span class=&quot;value-icon&quot;&gt;✦&lt;/span&gt;&lt;strong&gt;Smart&lt;br&gt;technology&lt;/strong&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;a class=&quot;login-button&quot; id=&quot;loginButton&quot; href=&quot;https://friskymohsin55-code.github.io/clinic-consultant-dashboard/&quot;&gt;
+            &lt;span class=&quot;lock&quot; aria-hidden=&quot;true&quot;&gt;▣&lt;/span&gt; CONSULTANT LOGIN &lt;span class=&quot;arrow&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+          &lt;/a&gt;
+          &lt;p class=&quot;secure-note&quot;&gt;&lt;span&gt;✓&lt;/span&gt; Secure clinical workspace&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;footer-strip&quot; aria-label=&quot;Clinic values&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;footer-icon&quot;&gt;✚&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Quality healthcare&lt;/strong&gt;&lt;small&gt;For a healthier community&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;footer-icon&quot;&gt;◇&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Professional excellence&lt;/strong&gt;&lt;small&gt;In patient care&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;footer-icon&quot;&gt;♡&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Innovative solutions&lt;/strong&gt;&lt;small&gt;For better health&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class=&quot;site-footer&quot;&gt;© &lt;span id=&quot;year&quot;&gt;&lt;/span&gt; Syed Mohsin Ali Clinic. All rights reserved.&lt;/footer&gt;
+  &lt;script&gt;// Change this URL only if your existing consultant login uses a different route.
+const loginButton=document.getElementById(&#x27;loginButton&#x27;);if(loginButton){loginButton.href=&#x27;#&#x27;;loginButton.addEventListener(&#x27;click&#x27;,function(e){e.preventDefault();parent.postMessage(&#x27;syed-consultant-login&#x27;,&#x27;*&#x27;);});}document.querySelectorAll(&#x27;.nav-login&#x27;).forEach(function(a){a.addEventListener(&#x27;click&#x27;,function(e){e.preventDefault();parent.postMessage(&#x27;syed-consultant-login&#x27;,&#x27;*&#x27;);});});
+
+const menuToggle = document.getElementById(&#x27;menuToggle&#x27;);
+const mobileNav = document.getElementById(&#x27;mobileNav&#x27;);
+if (menuToggle &amp;&amp; mobileNav) {
+  menuToggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+    const isOpen = mobileNav.classList.toggle(&#x27;open&#x27;);
+    menuToggle.setAttribute(&#x27;aria-expanded&#x27;, String(isOpen));
+    menuToggle.setAttribute(&#x27;aria-label&#x27;, isOpen ? &#x27;Close menu&#x27; : &#x27;Open menu&#x27;);
+  });
+  mobileNav.querySelectorAll(&#x27;a&#x27;).forEach(link =&gt; link.addEventListener(&#x27;click&#x27;, () =&gt; {
+    mobileNav.classList.remove(&#x27;open&#x27;);
+    menuToggle.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;);
+  }));
+}
+document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<script>window.addEventListener("message",function(e){if(e.data==="syed-consultant-login"){document.getElementById("gateway").style.display="none";var lb=document.getElementById("loginBtn");if(lb)lb.click();var lo=document.getElementById("loginOverlay");if(lo)lo.style.display="none";}});</script>
+<style>#loginOverlay{display:none!important}</style>
+<script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#menuLogout,#pmLogout");if(t){e.preventDefault();e.stopPropagation();var g=document.getElementById("gateway");if(g)g.style.display="block";}},true);</script>
 <!-- Synthetic login -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
     <div class="cross"><svg width="36" height="36" viewBox="0 0 24 24" fill="#0a8a5f"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
-    <div class="clinic-name">SYED MOHSIN ALI CLINIC</div>
+    <img id="ownerPhoto" alt="Syed Mohsin Ali — Owner" style="width:104px;height:122px;object-fit:cover;object-position:center top;border-radius:14px;border:3px solid #0a8a5f;box-shadow:0 10px 24px rgba(5,51,47,.3);display:block;margin:2px auto 8px">
+    <div class="clinic-name" style="font-size:21px;letter-spacing:.5px">SYED MOHSIN ALI CLINIC</div>
+    <div style="text-align:center;font-weight:800;color:#0a8a5f;margin:1px 0 3px;font-size:14px">Owner: Syed Mohsin Ali</div>
+    <div style="text-align:center;color:#334155;font-size:13.5px;font-style:italic;margin:2px 0 8px">Healing hearts, powered by Syed Mohsin Ali.</div>
     <h2>Cardiologist Login</h2>
     <p>Demo visual gate only — this is not real access control. In live use each cardiologist will sign in with real credentials + MFA and see only their own assigned patients and reports (P1).</p>
     <label for="consultantSelect">Cardiologist (demo)</label>
@@ -326,6 +580,7 @@ body.locked .app{visibility:hidden}
     </select>
     <button class="login-btn" id="loginBtn">Continue as Demo Cardiologist</button>
     <div class="login-note">DEMO — SYNTHETIC DATA. No real credentials are asked or stored. Real login + MFA + role-based access required before live use. Session auto-locks after 15 minutes of inactivity in this demo.</div>
+    <div style="text-align:center;color:#64748b;font-size:12px;margin-top:10px">© Syed Mohsin Ali Clinic · Owner: Syed Mohsin Ali</div>
   </div>
 </div>
 
@@ -350,13 +605,13 @@ body.locked .app{visibility:hidden}
       <a href="#" data-screen="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Overview</a>
       <a href="#" data-screen="appointments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Appointments</a>
       <a href="#" data-screen="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h3"/></svg>Calendar<span class="badge" id="calBadge" style="display:none">0</span></a>
-      <a href="#" data-screen="patients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15c2.2.6 3.7 2.2 3.7 5"/></svg>Patients</a>
+      <a href="#" data-screen="patients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15c2.2.6 3.7 2.2 3.7 5"/></svg>Patients &amp; History</a>
       <a href="#" data-screen="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>Report Inbox<span class="badge" id="inboxBadge">0</span></a>
-      <a href="#" id="menuPatientHistory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Patient History</a>
       <a href="#" id="menuMessages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<span class="badge" id="msgBadge">1</span></a>
       <a href="#" id="menuClinicInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 21h14M7 21v-8M17 21v-8"/></svg>Clinic Information</a>
       <a href="#" id="menuSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Settings</a>
       <a href="#" id="menuAudit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Audit Logs</a>
+      <a href="#" data-screen="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>Help / Guide</a>
       <a href="#" class="logout" id="menuLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</a>
     </nav>
     <div class="secure">
@@ -382,7 +637,7 @@ body.locked .app{visibility:hidden}
           <h3>Notifications</h3>
           <div id="notifList"></div>
         </div>
-        <div class="datetime"><span id="clockDate">—</span><br><span id="clockTime">—</span> (Riyadh)</div>
+        <div class="datetime"><span id="clockDate">—</span><br><span id="clockTime">—</span> (Asia/Karachi)</div>
         <div class="online" title="Demo: no live WhatsApp route connected">Connection: Unknown (demo)</div>
       </div>
     </header>
@@ -391,6 +646,15 @@ body.locked .app{visibility:hidden}
     <!-- Overview -->
     <div class="screen active" id="screen-overview">
       <section class="stats ov-stats" id="ovStats"></section>
+      <div class="panel panel-pad" style="margin-top:18px" id="syncPanel"></div>
+      <div class="panel panel-pad" style="margin-top:18px">
+        <h2>Cardiology Worklist — Urgent (synthetic)</h2>
+        <div class="sub">Consultant-flagged urgent reports only (not reviewed). Click an item to open the report. The system only lists them — it gives no interpretation.</div>
+        <div class="mini-list" id="worklist"></div>
+        <h2 style="margin-top:16px">Overdue Worklist — Pending Review Over 24 Hours (synthetic)</h2>
+        <div class="sub">Separate from urgent: attached reports in New / In Review / Needs Info received over 24 hours ago (Asia/Karachi demo clock). Identity-held reports are excluded until identity is confirmed. Click an item to open the report.</div>
+        <div class="mini-list" id="overdueWorklist"></div>
+      </div>
       <div class="ov-grid">
         <div class="panel panel-pad">
           <h2>Reports This Week</h2>
@@ -423,7 +687,9 @@ body.locked .app{visibility:hidden}
 
     <!-- Report Inbox -->
     <div class="screen" id="screen-inbox">
+      <div class="counts-strip" id="countsStrip"></div>
       <section class="stats" id="inboxStats"></section>
+      <div class="panel panel-pad" style="margin-bottom:18px" id="identityQueue"></div>
       <section class="panels">
         <div class="panel">
           <div class="inbox-head">
@@ -441,7 +707,7 @@ body.locked .app{visibility:hidden}
               <select id="dateFilter" style="border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13px">
                 <option value="all">All dates</option><option value="0">Today</option><option value="1">Yesterday</option><option value="older">Older</option>
               </select></label>
-            <span style="font-size:12.5px;color:var(--muted)">Unread = never opened · Unreviewed = opened, review pending · Overdue: amber &gt;24h, red &gt;48h</span>
+            <span style="font-size:12.5px;color:var(--muted)">Unread = never opened · Unreviewed = opened, review pending · Pending Review = New + In Review + Needs Info · My Pending = assigned to me in those 3 statuses (identity-held excluded until confirmed) · Overdue = pending &gt;24h (amber), &gt;48h (red) · All times Asia/Karachi</span>
           </div>
           <div class="active-filter" id="activeFilter"></div>
           <div class="scroll-hint">Table scrolls sideways on small screens — no column is hidden.</div>
@@ -497,9 +763,11 @@ body.locked .app{visibility:hidden}
                   </div>
                   <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
                   <div class="ocr-note">Machine-extracted text — not clinically verified</div>
+                  <div id="fileSafety" style="margin-top:10px"></div>
                 </div>
                 <div class="actions" id="actions">
                   <h3>Consultant Actions</h3>
+                  <div class="held-controls-note" id="heldControlsNote"><b>Identity check — not attached.</b> All controls here — Report Viewer, Download, Consultant Actions, internal note, outcome/assign/template selects, date fields and approval checkbox — are disabled until consultant/staff confirms identity in the identity-check queue above. Confirm identity first, then every control enables.</div>
                   <button class="action-btn green" data-action="Mark Reviewed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Mark Reviewed</button>
                   <button class="action-btn blue" data-action="Request More Info"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Request More Info</button>
                   <button class="action-btn blue" data-action="Keep In Review"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C5 5 1.7 12 1.7 12S5 19 12 19s10.3-7 10.3-7S19 5 12 5z"/><circle cx="12" cy="12" r="3.2" fill="#e8f1fe"/></svg>Keep In Review</button>
@@ -557,6 +825,7 @@ body.locked .app{visibility:hidden}
           <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="apptSearch" type="text" placeholder="Search patient, MR or type..."></label>
         </div>
         <div class="chips" id="apptChips"></div>
+        <div class="sub" id="apptCountNote" style="margin:6px 0 2px"></div>
         <div class="table-wrap"><table>
           <thead><tr><th>Time</th><th>Patient</th><th>MR</th><th>Visit Type</th><th>Purpose (patient's own words)</th><th>Referral Source</th><th>Status</th></tr></thead>
           <tbody id="apptRows"></tbody>
@@ -573,17 +842,17 @@ body.locked .app{visibility:hidden}
           <div class="gcal-ic">31</div>
           <div style="flex:1;min-width:240px">
             <h2>Google Calendar</h2>
-            <div class="sub" id="gcalStatus">Status: <b>Clinic calendar Google Calendar mein ban gaya hai</b> — SYED MOHSIN ALI Clinic (Asia/Riyadh). Dashboard se live sync backend ke through hoga, public demo mein Google access nahi dala gaya.</div>
-            <div class="chatbot-note" style="margin-top:6px">Yehi calendar patient app / chatbot se connect hoga. Consultant jo din <b>day off</b> mark karega, patient chatbot/app us din appointment book nahi karega — availability isi calendar se aayegi. Chatbot integration abhi hold hai; ye sirf dashboard design/demo state hai.</div>
+            <div class="sub" id="gcalStatus">Status: <b>BLOCKED — live calendar API check ho raha hai…</b> Demo/fake calendar data istemal nahi hoga.</div>
+            <div class="chatbot-note" style="margin-top:6px">Yehi calendar patient app / chatbot se connect hoga. Consultant jo din <b>day off</b> mark karega, patient chatbot/app us din appointment book nahi karega — availability isi calendar se aayegi. Day-off API se mark hoga taake chatbot ko wohi shared calendar mile.</div>
           </div>
-          <button class="connect-btn" id="gcalBtn">Google Calendar: Clinic Calendar Ready</button>
+          <button class="connect-btn" id="gcalBtn">Check Live Calendar</button>
         </div>
       </div>
       <div class="split">
         <div class="panel panel-pad">
           <div class="cal-head">
             <h2 id="calTitle">December 2026</h2>
-            <span style="font-size:13px;color:var(--muted)">Date par click karein: day off mark / unmark</span>
+            <span style="font-size:13px;color:var(--muted)">Clinic timezone: <b>Asia/Karachi</b> · Date par click karein: day off mark / unmark</span>
             <div class="cal-nav">
               <button id="calPrev" aria-label="Previous month">&#8249;</button>
               <button id="calTodayBtn">Today</button>
@@ -605,11 +874,11 @@ body.locked .app{visibility:hidden}
       <div class="split">
         <div class="panel">
           <div class="inbox-head">
-            <h2>Cardiology Patients</h2>
+            <h2>Cardiology Patients &amp; History</h2><div class="sub" style="padding:0 18px 8px">One patient profile + history flow: select a patient to see profile, cardiology summary, report history and unified timeline together.</div>
             <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="patSearch" type="text" placeholder="Search patient or MR..."></label>
           </div>
           <div class="table-wrap"><table>
-            <thead><tr><th>Patient</th><th>MR</th><th>Last Report</th><th>Reports</th><th>Status</th></tr></thead>
+            <thead><tr><th>Patient</th><th>MR</th><th>Last Report</th><th title="Attached reports on record for this patient (identity-held excluded)">Reports</th><th>Status</th></tr></thead>
             <tbody id="patRows"></tbody>
           </table>
           <div class="no-rows" id="patNoRows">No patients match this search.</div></div>
@@ -618,6 +887,85 @@ body.locked .app{visibility:hidden}
         <div class="panel panel-pad detail-box" id="patDetail"></div>
       </div>
     </div>
+    <!-- Help / Guide (synthetic demo) -->
+    <div class="screen" id="screen-help">
+      <div class="panel panel-pad" style="margin-top:18px">
+        <h2>Help / Guide — Demo</h2>
+        <div class="sub">Guides for the synthetic demo. Nothing here is live, and no guide gives medical advice — clinical decisions belong to the consultant.</div>
+        <div class="guide-card" style="margin:12px 0">
+          <h3 style="margin:0 0 6px">Consultant Upload (Demo)</h3>
+          <p style="margin:0 0 8px">Consultant chahe to khud bhi kuch upload kar sakta hai — guide, test preparation sheet ya clinic document. Demo mein file asal mein kahin nahi jati; sirf naam, type aur size check hota hai (PDF/JPG/PNG/DOCX, max 10 MB), phir scan status ke saath neeche list mein aa jata hai.</p>
+          <input type="file" id="consultantUpload" accept=".pdf,.jpg,.jpeg,.png,.docx" style="max-width:100%">
+          <button class="connect-btn" id="consultantUploadBtn" type="button">Upload (Demo)</button>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-size:13px;color:#64748b;align-self:center">No real file needed — synthetic examples:</span>
+            <button class="connect-btn" id="synthValidBtn" type="button">Synthetic valid PDF (demo)</button>
+            <button class="connect-btn" id="synthExeBtn" type="button">Synthetic wrong type .exe (demo)</button>
+            <button class="connect-btn" id="synthBigBtn" type="button">Synthetic oversize 11MB (demo)</button>
+          </div>
+          <div id="consultantUploadList" style="margin-top:8px"></div>
+          <h4 style="margin:14px 0 8px">Published in Guide (demo)</h4>
+          <div class="guide-grid" id="publishedGuides"><div style="color:#64748b;font-size:13px">Abhi kuch publish nahi hua — consultant upload karte hi yahan guide card ban jayega.</div></div>
+        </div>
+        <div class="guide-grid">
+          <details class="guide-card" open>
+            <summary>Consultant User Guide</summary>
+            <ol>
+              <li><b>Login:</b> demo visual gate only. Live use needs real credentials + MFA; each consultant sees only their own assigned patients.</li>
+              <li><b>Report Inbox:</b> new reports arrive here after backend confirmation. “Received” never means “reviewed”.</li>
+              <li><b>Report review:</b> open a report (Viewed is recorded), check the original file in the viewer, then choose an action and Save. Mark Reviewed is consultant-only.</li>
+              <li><b>Identity queue:</b> a wrong-MR or mismatched report waits in the identity-check queue and is never auto-attached. Confirm identity first, then attach.</li>
+              <li><b>Calendar day-off:</b> click a date, confirm the change; if appointments exist that day you will see how many are affected — they are never auto-cancelled.</li>
+              <li><b>Internal notes:</b> notes are internal only and are never sent to the patient.</li>
+              <li><b>Follow-up:</b> set the next follow-up / test date yourself; the system does not decide it.</li>
+              <li><b>Audit:</b> every view, download and action is recorded in Audit Logs.</li>
+            </ol>
+          </details>
+          <details class="guide-card">
+            <summary>Patient Guide (chatbot side)</summary>
+            <ol>
+              <li><b>Registration:</b> patient registers in the chatbot and receives one MR number linked to their record.</li>
+              <li><b>Appointment:</b> patient picks an available slot; day-off days are blocked automatically. Booking confirms only when the calendar slot is actually created.</li>
+              <li><b>Report upload:</b> patient uploads a report file; it is scanned and checked against their MR before it reaches the consultant inbox.</li>
+              <li><b>Follow-up:</b> patient receives clinic messages from the clinic/assistant number only — never the consultant’s personal number.</li>
+            </ol>
+            <p>The chatbot handles booking, report upload and clinic information only. It gives no medical advice.</p>
+          </details>
+          <details class="guide-card">
+            <summary>Demo Walkthrough — Chatbot to Dashboard</summary>
+            <ol>
+              <li>Synthetic patient registers in the chatbot; one patient record + one MR is created in the shared backend (demo design).</li>
+              <li>Patient books an appointment; it appears in Appointments and on the patient timeline.</li>
+              <li>Patient uploads a report; the file is scanned, MR-checked, and only then shown in Report Inbox as backend-confirmed.</li>
+              <li>If the MR does not match, the report waits in the identity-check queue — it is not attached to anyone.</li>
+              <li>Consultant reviews in the dashboard; the outcome and any approved message appear on the same patient timeline.</li>
+              <li>Patient message goes only after consultant preview + approval, from the clinic/assistant number; “delivered” shows only on receipt confirmation.</li>
+            </ol>
+            <p>All steps above are a synthetic demo flow. Real chatbot/backend integration starts only on Syed’s go-ahead.</p>
+          </details>
+        </div>
+      </div>
+      <div class="panel panel-pad" style="margin-top:18px">
+        <h2>Cardiology Test Preparation Guides</h2>
+        <div class="sub">Demo — approval pending. Preparation logistics only; always follow your consultant’s instructions. These guides do not interpret results.</div>
+        <div class="guide-grid">
+          <div class="guide-card"><h3>ECG</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>Bring your previous ECG reports if you have them. Wear clothing that allows chest access for electrodes. Follow your consultant’s instructions about medicines.</p></div>
+          <div class="guide-card"><h3>Echo (Echocardiogram)</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>Bring previous echo reports for comparison. The scan is done lying on your side; allow extra time for the appointment. Follow your consultant’s instructions.</p></div>
+          <div class="guide-card"><h3>Holter Monitor</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>A small recorder is fitted and worn for the period your consultant sets, usually 24 hours. Note symptoms and times as instructed, and return the device on time.</p></div>
+          <div class="guide-card"><h3>Stress Test</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>Wear comfortable clothes and walking shoes. Ask the clinic beforehand about food, caffeine and medicines — follow your consultant’s instructions only.</p></div>
+          <div class="guide-card"><h3>Angiography</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>The clinic will give you written preparation and consent information before the procedure, including fasting and medicine instructions. Follow those instructions exactly and bring all previous reports.</p></div>
+          <div class="guide-card"><h3>Labs</h3><span class="scan-tag scan-scanning">Demo — approval pending</span><p>Some tests need fasting; the clinic will tell you if yours does. Bring your lab request slip and previous lab reports. Follow your consultant’s instructions.</p></div>
+        </div>
+      </div>
+      <div class="panel panel-pad" style="margin-top:18px">
+        <h2>Notifications &amp; Patient Messages (demo)</h2>
+        <div class="guide-grid">
+          <div class="guide-card"><h3>Notification Settings</h3><p>Per-report notifications are <b>off by default</b> so the consultant is not disturbed by every report. Choose instant, digest (twice daily or your chosen times), or off in <b>Settings</b>. Urgent reports can always notify instantly.</p></div>
+          <div class="guide-card"><h3>Message Preview &amp; Approval</h3><p>In <b>Messages</b>, write a patient message, see the exact preview, and approve before anything is sent. Messages go from the clinic/assistant number — the consultant’s personal number is never shown to the patient. “Delivered” appears only after receipt confirmation.</p></div>
+        </div>
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -625,6 +973,7 @@ body.locked .app{visibility:hidden}
   <div class="modal">
     <h2 id="modalTitle">—</h2>
     <div class="sub" id="modalSub"></div>
+    <div id="modalToast" style="display:none;background:#07423d;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;margin:10px 0;text-align:center"></div>
     <div id="modalBody"></div>
     <div class="close-row"><button class="close-btn" id="modalClose">Close</button></div>
   </div>
@@ -650,13 +999,13 @@ var patients = [
   hist:[["RPT-2602","Echo","Yesterday, 09:18 AM","In Review"],["RPT-2380","ECG","05 Dec 2026","Reviewed"]],
   notes:[["Echo under review; compare ejection fraction with previous study.","Dr. SYED MOHSIN ALI · Today"]]},
  {name:"Sara Malik",mr:"MR-10603",phone:"+966 5X XXX 7781",condition:"Palpitations — under investigation",history:"No previous MI / PCI / CABG / stent",htn:"No",dm:"No",meds:"None regular (synthetic)",allergies:"None known",lastEcg:"15 Dec 2026",lastEcho:"30 Nov 2026",
-  hist:[["RPT-2603","Holter","Yesterday","Needs Info"],["RPT-2451","ECG","15 Dec 2026","Reviewed"],["RPT-2319","Echo","30 Nov 2026","Reviewed"],["RPT-2204","Labs","02 Nov 2026","Reviewed"]],
+  hist:[["RPT-2603","Holter","Yesterday","Needs Info"],["RPT-2451","ECG","15 Dec 2026","Reviewed"],["RPT-2319","Echo","30 Nov 2026","Reviewed"],["RPT-2204","Labs","02 Nov 2026","Reviewed"],["RPT-2598","Holter","27 Dec, 09:00 AM","Awaiting Review"]],
   notes:[["Holter pages 2-3 unclear; clearer copy requested from patient.","Dr. SYED MOHSIN ALI · Yesterday"]]},
  {name:"Usman Ali",mr:"MR-10629",phone:"+966 5X XXX 9034",condition:"Chest pain — identity verification pending",history:"Not confirmed (exception queue)",htn:"Not confirmed",dm:"Not confirmed",meds:"Not confirmed",allergies:"Not confirmed",lastEcg:"Not confirmed",lastEcho:"Not confirmed",
-  hist:[["RPT-2604","Angiography","Yesterday","Exception — identity check"]],
-  notes:[["Upload held in exception queue until MR identity is verified. Never auto-matched.","System · Yesterday"]]},
+  hist:[],
+  notes:[["No report attached yet — identity verification pending (demo). Held uploads are never auto-matched.","System · Yesterday"]]},
  {name:"Fatima Noor",mr:"MR-10712",phone:"+966 5X XXX 5519",condition:"Heart failure — stable (synthetic)",history:"CABG (2022, synthetic)",htn:"Yes",dm:"Yes — type 2",meds:"Bisoprolol, Furosemide (synthetic)",allergies:"Sulfa drugs (synthetic)",lastEcg:"18 Dec 2026",lastEcho:"18 Dec 2026",
-  hist:[["RPT-2605","Labs","28 Dec, 3 PM","Reviewed"],["RPT-2490","Echo","18 Dec 2026","Reviewed"],["RPT-2402","ECG","01 Dec 2026","Reviewed"]],
+  hist:[["RPT-2605","Labs","28 Dec, 3 PM","Reviewed"],["RPT-2490","Echo","18 Dec 2026","Reviewed"],["RPT-2402","ECG","01 Dec 2026","Reviewed"],["RPT-2599","Labs","27 Dec, 03:00 PM","In Review"]],
   notes:[["Labs reviewed; no change advised in demo note. Follow-up kept.","Dr. SYED MOHSIN ALI · 28 Dec 2026"]]},
  {name:"Hassan Tariq",mr:"MR-10720",phone:"+966 5X XXX 6642",condition:"Exertional breathlessness",history:"No previous MI / PCI / CABG / stent",htn:"Borderline",dm:"No",meds:"None regular (synthetic)",allergies:"None known",lastEcg:"02 Dec 2026",lastEcho:"02 Dec 2026",
   hist:[["RPT-2606","Stress Test","28 Dec, 1 PM","Reviewed"],["RPT-2355","ECG","02 Dec 2026","Reviewed"]],
@@ -676,7 +1025,11 @@ var reports = [
  {p:4,ref:"RPT-2605",category:"Labs",file:"JPG",pages:1,received:"28 Dec, 3 PM",receivedFull:"28 Dec, 3:00 PM",cat:"reviewed",viewed:"28 Dec, 3:08 PM",reviewed:"28 Dec, 3:12 PM",reviewer:CONSULTANT},
  {p:5,ref:"RPT-2606",category:"Stress Test",file:"PDF",pages:5,received:"28 Dec, 1 PM",receivedFull:"28 Dec, 1:00 PM",cat:"reviewed",viewed:"28 Dec, 1:20 PM",reviewed:"28 Dec, 1:47 PM",reviewer:CONSULTANT},
  {p:6,ref:"RPT-2607",category:"Discharge Summary",file:"PDF",pages:3,received:"27 Dec",receivedFull:"27 Dec, 11:05 AM",cat:"reviewed",viewed:"27 Dec, 11:40 AM",reviewed:"27 Dec, 12:15 PM",reviewer:CONSULTANT},
- {p:7,ref:"RPT-2608",category:"ECG",file:"PDF",pages:1,received:"08:57 AM",receivedFull:"Today, 08:57 AM",cat:"new",viewed:"",reviewed:"",reviewer:""}
+ {p:7,ref:"RPT-2608",category:"ECG",file:"PDF",pages:1,received:"08:57 AM",receivedFull:"Today, 08:57 AM",cat:"new",viewed:"",reviewed:"",reviewer:""},
+ {p:0,ref:"RPT-2611",category:"ECG",file:"JPG",pages:1,received:"09:58 AM",receivedFull:"Today, 09:58 AM",cat:"exceptions",viewed:"",reviewed:"",reviewer:""},
+ {p:4,ref:"RPT-2612",category:"Labs",file:"DOCX",pages:2,received:"10:05 AM",receivedFull:"Today, 10:05 AM",cat:"exceptions",viewed:"",reviewed:"",reviewer:""},
+ {p:2,ref:"RPT-2598",category:"Holter",file:"PDF",pages:4,received:"27 Dec",receivedFull:"27 Dec, 09:00 AM",cat:"new",viewed:"",reviewed:"",reviewer:""},
+ {p:4,ref:"RPT-2599",category:"Labs",file:"PDF",pages:2,received:"27 Dec",receivedFull:"27 Dec, 03:00 PM",cat:"inreview",viewed:"27 Dec, 03:20 PM",reviewed:"",reviewer:""}
 ];
 var appointments = [
  {time:"09:00 AM",p:0,type:"Follow-up",reason:"ECG review",referral:"Self",cat:"completed",status:"Completed",pill:"done"},
@@ -716,7 +1069,9 @@ var reportTs = { /* ref: [received, viewed, reviewed] dayOffset,h,m triples */
  "RPT-2601":[[0,9,42],null,null], "RPT-2602":[[1,9,18],[1,9,31],null],
  "RPT-2603":[[1,16,12],[1,17,2],null], "RPT-2604":[[1,13,44],null,null],
  "RPT-2605":[[1,15,0],[1,15,8],[1,15,12]], "RPT-2606":[[1,13,0],[1,13,20],[1,13,47]],
- "RPT-2607":[[2,11,5],[2,11,40],[2,12,15]], "RPT-2608":[[0,8,57],null,null]
+ "RPT-2607":[[2,11,5],[2,11,40],[2,12,15]], "RPT-2608":[[0,8,57],null,null],
+ "RPT-2611":[[0,9,58],null,null], "RPT-2612":[[0,10,5],null,null],
+ "RPT-2598":[[2,9,0],null,null], "RPT-2599":[[2,15,0],[2,15,20],null]
 };
 reports.forEach(function(r){
   var t=reportTs[r.ref];
@@ -726,7 +1081,7 @@ reports.forEach(function(r){
   r.receivedFull=fmtTs(r.rTs);
   r.viewed=r.vTs?fmtTs(r.vTs):""; r.reviewed=r.rvTs?fmtTs(r.rvTs):"";
   r.urgent=(r.ref==="RPT-2602"); r.assignee=CONSULTANT; r.outcome=r.cat==="reviewed"?"Reviewed":"";
-  r.backend=(r.cat==="exceptions")?"identity-check":"received-confirmed";
+  r.backend=(r.cat==="exceptions")?"identity-check":"received-confirmed"; r.identityHeld=(r.cat==="exceptions");
 });
 var profileExtra = [
  {ageSex:"46 years · Female",emergency:"Spouse · +966 5X XXX 9001 (masked)",diagnosis:"Hypertension; suspected angina (recorded)",procedures:"None recorded",risk:"Kidney: no · Cholesterol: raised (recorded)",smoking:"Non-smoker · Family history: father IHD (recorded)",medsDetailed:"Amlodipine 5mg · once daily (synthetic)",antiplatelet:"None recorded",measure:"BP 138/84 · Pulse 78 · SpO2 98% · Weight 68kg · BMI 26.1 — clinic-recorded 12 Dec 2026 (record only)",invest:"ECG 12 Dec · Echo 28 Nov · Holter — · Stress — · Angiography —",next:"Next follow-up: consultant to set"},
@@ -756,29 +1111,42 @@ var current = null, selectedAction = "", zoom = 100, page = 1;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function countCat(cat){return reports.filter(function(r){return r.cat===cat;}).length;}
-function nowRiyadh(){
-  try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date());}
+/* Count definitions — one label, one meaning, rows always match (Pari re-verify 29 Dec) */
+function isHeld(r){return !!r.identityHeld;}
+function isPending(r){return r.cat==="new"||r.cat==="inreview"||r.cat==="needs";}
+function isMinePending(r){return r.assignee===CONSULTANT&&isPending(r);}
+function ageHours(r){return (DEMO_NOW_TS-r.rTs)/60;}
+function isOverdue(r){return !isHeld(r)&&isPending(r)&&ageHours(r)>24;}
+function isUrgent(r){return !!r.urgent&&!isHeld(r)&&r.cat!=="reviewed";}
+function pendingCount(){return reports.filter(isPending).length;}
+function minePendingCount(){return reports.filter(isMinePending).length;}
+function overdueCount(){return reports.filter(isOverdue).length;}
+function urgentCount(){return reports.filter(isUrgent).length;}
+function nowKarachi(){
+  try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date());}
   catch(e){return "now";}
 }
 var toastTimer;
 function showToast(msg){
-  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  var t=$("toast"); t.textContent=msg;
+  var mt=$("modalToast"),mo=$("modalOverlay");
+  if(mt&&mo&&mo.classList.contains("show")){t.classList.remove("show");mt.textContent=msg;mt.style.display="block";}else{if(mt)mt.style.display="none";t.classList.add("show");}
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){t.classList.remove("show");},3800);
+  toastTimer=setTimeout(function(){t.classList.remove("show");if(mt)mt.style.display="none";},4000);
 }
 function clearToast(){clearTimeout(toastTimer);$("toast").classList.remove("show");}
 function addAudit(color,title,sub){
-  auditEvents.unshift({c:color,t:title,s:sub,w:"Today, "+nowRiyadh()});
+  auditEvents.unshift({c:color,t:title,s:sub,w:"Today, "+nowKarachi()});
   renderActivity();
 }
 
 /* ================= Counts / cards / chips (all derived) ================= */
 var STAT_DEFS=[
- {key:"new",cls:"blue",title:"New Reports",sub:"Require Review"},
- {key:"inreview",cls:"sky",title:"In Review",sub:"Active Review"},
- {key:"needs",cls:"peach",title:"Needs Information",sub:"Patient Action"},
- {key:"reviewed",cls:"green",title:"Reviewed",sub:"Completed"},
- {key:"exceptions",cls:"pink",title:"Exceptions",sub:"Attention Required"}
+ {key:"new",cls:"blue",title:"New Reports",sub:"Awaiting review — not yet opened for review"},
+ {key:"inreview",cls:"sky",title:"In Review",sub:"Opened, review in progress"},
+ {key:"needs",cls:"peach",title:"Needs Information",sub:"Waiting for patient information"},
+ {key:"reviewed",cls:"green",title:"Reviewed",sub:"Review completed in this inbox"},
+ {key:"exceptions",cls:"pink",title:"Exceptions",sub:"Identity check — not attached to any patient"}
 ];
 var STAT_ICONS={
  new:'<svg viewBox="0 0 24 24" fill="#1769e8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6" fill="#7db3f5"/><path d="M8 13h8M8 17h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -790,27 +1158,27 @@ var STAT_ICONS={
 };
 function renderInboxStats(){
   $("inboxStats").innerHTML=STAT_DEFS.map(function(d){
-    return "<button class='stat "+d.cls+"' data-statfilter='"+d.key+"'><span class='ic'>"+STAT_ICONS[d.key]+"</span><span><h3>"+d.title+"</h3><div class='num'>"+countCat(d.key)+"</div><small>"+d.sub+"</small></span><span class='chev'>&#8250;</span></button>";
+    return "<button class='stat "+d.cls+"' data-statfilter='"+d.key+"' title='"+d.title+": "+d.sub+". Count = rows in this status.'><span class='ic'>"+STAT_ICONS[d.key]+"</span><span><h3>"+d.title+"</h3><div class='num'>"+countCat(d.key)+"</div><small>"+d.sub+"</small></span><span class='chev'>&#8250;</span></button>";
   }).join("");
   var btns=document.querySelectorAll("[data-statfilter]");
   for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){setInboxFilter(this.getAttribute("data-statfilter"));});
-  $("inboxBadge").textContent=countCat("new");
+  var ib=$("inboxBadge");ib.textContent=countCat("new");ib.style.display=countCat("new")?"flex":"none";ib.title="New reports awaiting review (status New only)";
 }
 function renderOverviewStats(){
   function catNew(c){return reports.filter(function(r){return r.category===c&&r.cat==="new";}).length;}
-  var unreviewed=reports.filter(function(r){return r.cat==="new"||r.cat==="inreview"||r.cat==="needs";}).length;
+  var unreviewed=pendingCount();
   var cards=[
-   {cls:"blue",icon:"appt",title:"Cardiology OPD Today",num:appointments.filter(function(a){return a.type==="New Cardiology Consultation";}).length,sub:"New consultations",go:"appointments"},
-   {cls:"sky",icon:"appt",title:"Follow-ups Today",num:appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length,sub:"Incl. post-procedure & telehealth",go:"appointments"},
-   {cls:"blue",icon:"new",title:"New ECG Reports",num:catNew("ECG"),sub:"Awaiting Review",go:"inboxcat:ECG"},
-   {cls:"sky",icon:"new",title:"New Echo Reports",num:catNew("Echo"),sub:"Awaiting Review",go:"inboxcat:Echo"},
-   {cls:"peach",icon:"new",title:"New Labs",num:catNew("Labs"),sub:"Awaiting Review",go:"inboxcat:Labs"},
-   {cls:"peach",icon:"inreview",title:"Unreviewed Reports",num:unreviewed,sub:"New + In Review + Needs Info",go:"inbox:unreviewed"},
-   {cls:"peach",icon:"needs",title:"Needs Information",num:countCat("needs"),sub:"Patient Action",go:"inbox:needs"},
-   {cls:"pink",icon:"exceptions",title:"Exceptions",num:countCat("exceptions"),sub:"Identity check / attention",go:"inbox:exceptions"}
+   {cls:"blue",icon:"appt",title:"Cardiology OPD Today",num:appointments.filter(function(a){return a.type==="New Cardiology Consultation";}).length,sub:"New consultations today (all statuses)",go:"appointments"},
+   {cls:"sky",icon:"appt",title:"Follow-ups Today",num:appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length,sub:"Follow-up types today, incl. post-procedure & telehealth",go:"appointments"},
+   {cls:"blue",icon:"new",title:"New ECG Reports",num:catNew("ECG"),sub:"ECG in New status, awaiting review",go:"inboxcat:ECG"},
+   {cls:"sky",icon:"new",title:"New Echo Reports",num:catNew("Echo"),sub:"Echo in New status, awaiting review",go:"inboxcat:Echo"},
+   {cls:"peach",icon:"new",title:"New Labs",num:catNew("Labs"),sub:"Labs in New status, awaiting review",go:"inboxcat:Labs"},
+   {cls:"peach",icon:"inreview",title:"Pending Review",num:unreviewed,sub:"New + In Review + Needs Info (identity-held excluded)",go:"inbox:unreviewed"},
+   {cls:"peach",icon:"needs",title:"Needs Information",num:countCat("needs"),sub:"Waiting for patient information",go:"inbox:needs"},
+   {cls:"pink",icon:"exceptions",title:"Exceptions",num:countCat("exceptions"),sub:"Identity-check queue — not attached to any patient",go:"inbox:exceptions"}
   ];
-  $("ovStats").innerHTML=cards.map(function(c){
-    return "<button class='stat "+c.cls+"' data-go='"+c.go+"'><span class='ic'>"+STAT_ICONS[c.icon]+"</span><span><h3>"+c.title+"</h3><div class='num'>"+c.num+"</div><small>"+c.sub+"</small></span><span class='chev'>&#8250;</span></button>";
+  $("ovStats").innerHTML=cards.filter(function(c){return c.num>0;}).map(function(c){ /* zero-count category cards hidden */
+    return "<button class='stat "+c.cls+"' data-go='"+c.go+"' title='"+c.title+": "+c.sub+".'><span class='ic'>"+STAT_ICONS[c.icon]+"</span><span><h3>"+c.title+"</h3><div class='num'>"+c.num+"</div><small>"+c.sub+"</small></span><span class='chev'>&#8250;</span></button>";
   }).join("");
   var btns=document.querySelectorAll("[data-go]");
   for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){
@@ -819,19 +1187,19 @@ function renderOverviewStats(){
     else if(go.indexOf("inbox:")===0){inboxState.category="all";showScreen("inbox");setInboxFilter(go.split(":")[1]);}
     else showScreen(go);
   });
-  renderAnalytics();renderMonitoring();
+  renderAnalytics();renderMonitoring();renderWorklist();
 }
 function renderAnalytics(){
   var el=$("analytics");if(!el)return;
   var reviewed=reports.filter(function(r){return r.rvTs>0;});
   var avg=reviewed.length?Math.round(reviewed.reduce(function(a,r){return a+(r.rvTs-r.rTs);},0)/reviewed.length):0;
   var items=[
-   [patients.length,"Registered patients (this consultant, synthetic)"],
-   [reports.filter(function(r){return r.dayOffset===0;}).length,"Reports received today"],
-   [reports.filter(function(r){return r.cat!=="reviewed";}).length,"Pending reviews"],
+   [patients.length,"Registered patients (this consultant, synthetic patient records)"],
+   [reports.filter(function(r){return r.dayOffset===0;}).length,"Reports received today (inbox rows received today, incl. identity-held)"],
+   [pendingCount(),"Pending reviews (New + In Review + Needs Info; identity-held excluded)"],
    [avg+" min","Average review time (n="+reviewed.length+" reviewed)"],
-   [reports.filter(function(r){return r.urgent;}).length,"Urgent cases (consultant-flagged)"],
-   [countCat("reviewed"),"Completed reviews"]
+   [urgentCount(),"Urgent cases (consultant-flagged, not reviewed, attached reports only)"],
+   [countCat("reviewed"),"Completed reviews (Reviewed rows in this inbox)"]
   ];
   el.innerHTML=items.map(function(x){return "<div><b>"+x[0]+"</b>"+x[1]+"</div>";}).join("");
 }
@@ -842,7 +1210,7 @@ function renderMonitoring(){
    ["#64748b","Last data synchronization: none (demo)","Live: timestamp shown; stale sync raises a banner."],
    ["#64748b","Failed webhooks / dead-letter: 0 (demo)","Live: admin alert + dead-letter list + polling backup so no report is lost."],
    ["#1769e8","Duplicate detection: on (design)","Same file hash + same patient = duplicate flag; never auto-deleted, staff decides. Idempotency key on every request."],
-   ["#e5322d","Identity-check queue: "+countCat("exceptions")+" report(s)","MR mismatch is never auto-attached to a patient."],
+   ["#e5322d","Identity-check queue: "+identityQueue.length+" report(s)","MR mismatch is never auto-attached to a patient; queue count = Exceptions rows."],
    ["#64748b","Database status: admin screen only","Consultants see only a plain load error, no technical detail."]
   ];
   el.innerHTML=rows.map(function(r){
@@ -850,20 +1218,24 @@ function renderMonitoring(){
   }).join("");
 }
 function renderChips(){
-  var defs=[["all","All"],["new","New"],["inreview","In Review"],["needs","Needs Info"],["reviewed","Reviewed"],["exceptions","Exceptions"],["urgent","Urgent"],["mine","My Pending"]];
-  $("chips").innerHTML=defs.map(function(d){
-    var n=d[0]==="all"?reports.length:(d[0]==="urgent"?reports.filter(function(r){return r.urgent;}).length:(d[0]==="mine"?reports.filter(function(r){return r.assignee===CONSULTANT&&r.cat!=="reviewed";}).length:countCat(d[0])));
-    return "<button class='chip"+(inboxState.filter===d[0]?" active":"")+"' data-filter='"+d[0]+"'>"+d[1]+" ("+n+")</button>";
+  var defs=[["all","All","Every inbox row, incl. identity-held (shown not attached)"],["new","New","Awaiting review"],["inreview","In Review","Opened, review in progress"],["needs","Needs Info","Waiting for patient information"],["reviewed","Reviewed","Review completed"],["exceptions","Exceptions","Identity check — not attached to any patient"],["urgent","Urgent","Consultant-flagged, not reviewed"],["mine","My Pending","Assigned to me and awaiting my action: New + In Review + Needs Info only; identity-held excluded until identity is confirmed"]];
+  $("chips").innerHTML=defs.filter(function(d){
+    if(d[0]==="all"||inboxState.filter===d[0])return true;
+    var n=d[0]==="urgent"?urgentCount():(d[0]==="mine"?minePendingCount():countCat(d[0]));
+    return n>0; /* zero-count chips hidden */
+  }).map(function(d){
+    var n=d[0]==="all"?reports.length:(d[0]==="urgent"?urgentCount():(d[0]==="mine"?minePendingCount():countCat(d[0])));
+    return "<button class='chip"+(inboxState.filter===d[0]?" active":"")+"' data-filter='"+d[0]+"' title='"+d[1]+": "+d[2]+". Count = matching rows.'>"+d[1]+" ("+n+")</button>";
   }).join("");
   var chips=document.querySelectorAll("#chips .chip");
   for(var i=0;i<chips.length;i++)chips[i].addEventListener("click",function(){setInboxFilter(this.getAttribute("data-filter"));});
 }
 function renderCategoryMenu(){
-  var opts=["all"].concat(CATEGORIES);
+  var opts=["all"].concat(CATEGORIES.filter(function(c){return reports.some(function(r){return r.category===c;});})); /* zero-count categories hidden */
   $("categoryOptions").innerHTML=opts.map(function(c){
     var n=c==="all"?reports.length:reports.filter(function(r){return r.category===c;}).length;
     var label=c==="all"?"All Categories":c;
-    return "<button data-category='"+c+"' class='"+(inboxState.category===c?"active":"")+"'><span>"+label+"</span><span>("+n+")</span></button>";
+    return "<button data-category='"+c+"' title='Inbox rows in this category (identity-held rows included, shown not attached)' class='"+(inboxState.category===c?"active":"")+"'><span>"+label+"</span><span>("+n+")</span></button>";
   }).join("");
   var btns=document.querySelectorAll("#categoryOptions button");
   for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){
@@ -886,22 +1258,23 @@ function filteredReports(){
   return reports.filter(function(r){
     var pt=patients[r.p];
     if(inboxState.filter==="unreviewed"){if(!(r.cat==="new"||r.cat==="inreview"||r.cat==="needs"))return false;}
-    else if(inboxState.filter==="urgent"){if(!r.urgent)return false;}
-    else if(inboxState.filter==="mine"){if(!(r.assignee===CONSULTANT&&r.cat!=="reviewed"))return false;}
+    else if(inboxState.filter==="urgent"){if(!isUrgent(r))return false;}
+    else if(inboxState.filter==="mine"){if(!isMinePending(r))return false;}
     else if(inboxState.filter!=="all"&&r.cat!==inboxState.filter)return false;
     if(inboxState.date==="0"&&r.dayOffset!==0)return false;
     if(inboxState.date==="1"&&r.dayOffset!==1)return false;
     if(inboxState.date==="older"&&r.dayOffset<2)return false;
     if(inboxState.category!=="all"&&r.category!==inboxState.category)return false;
-    if(q&&(pt.name+" "+pt.mr+" "+r.ref+" "+r.category).toLowerCase().indexOf(q)<0)return false;
+    var hay=isHeld(r)?(r.ref+" "+r.category+" identity check not attached"):(pt.name+" "+pt.mr+" "+r.ref+" "+r.category);
+    if(q&&hay.toLowerCase().indexOf(q)<0)return false;
     return true;
   });
 }
 function setInboxFilter(f){inboxState.filter=f;inboxState.page=1;renderInbox();}
 function renderInbox(){
   if(typeof renderWeekChart==="function")renderWeekChart();
-  renderInboxStats();renderOverviewStats();renderChips();renderCategoryMenu();
-  var urg=reports.filter(function(r){return r.urgent&&r.cat!=="reviewed";});
+  renderInboxStats();renderOverviewStats();renderChips();renderCategoryMenu();renderCounts();renderIdentityQueue();
+  var urg=reports.filter(isUrgent);
   var strip=$("urgentStrip");
   strip.className="urgent-strip"+(urg.length?" show":"");
   strip.textContent=urg.length?("Urgent (consultant-flagged): "+urg.map(function(r){return r.ref+" "+r.category+" — "+patients[r.p].name;}).join(" · ")+" — tap to filter"):"";
@@ -914,12 +1287,14 @@ function renderInbox(){
     var pt=patients[r.p],idx=reports.indexOf(r);
     var ageH=Math.round((DEMO_NOW_TS-r.rTs)/60);
     var tags="";
-    if(r.cat!=="reviewed"&&!r.vTs)tags+="<span class='tag unread'>Unread</span>";
-    else if(r.cat!=="reviewed")tags+="<span class='tag unreviewed'>Unreviewed</span>";
-    if(r.urgent)tags+="<span class='tag overdue-red'>Urgent</span>";
-    if(r.cat!=="reviewed"&&ageH>48)tags+="<span class='tag overdue-red'>Overdue "+ageH+"h</span>";
-    else if(r.cat!=="reviewed"&&ageH>24)tags+="<span class='tag overdue-amber'>Pending "+ageH+"h</span>";
-    return "<tr class='"+(current===r?"sel-row":"")+"'><td>"+(start+pageList.indexOf(r)+1)+"</td><td class='patient'>"+esc(pt.name)+"</td><td>"+pt.mr+"</td><td>"+r.ref+"</td><td><span class='cat-tag'>"+esc(r.category)+"</span></td><td><span class='file-ic "+r.file.toLowerCase()+"'>"+r.file+"</span></td><td>"+r.pages+"</td><td>"+r.received+"</td><td><span class='pill "+STATUS[r.cat].pill+"'>"+STATUS[r.cat].label+"</span>"+tags+"</td><td><button class='view-btn' data-i='"+idx+"'>View</button></td></tr>";
+    if(isHeld(r))tags+="<span class='tag overdue-red'>Identity check — not attached</span>";
+    else if(isPending(r)&&!r.vTs)tags+="<span class='tag unread'>Unread</span>";
+    else if(isPending(r))tags+="<span class='tag unreviewed'>Unreviewed</span>";
+    if(isUrgent(r))tags+="<span class='tag overdue-red'>Urgent</span>";
+    if(isOverdue(r)&&ageH>48)tags+="<span class='tag overdue-red'>Overdue "+ageH+"h</span>";
+    else if(isOverdue(r))tags+="<span class='tag overdue-amber'>Overdue "+ageH+"h</span>";
+    var who=isHeld(r)?"Identity check — not attached":esc(pt.name), mr=isHeld(r)?"—":pt.mr;
+    return "<tr class='"+(current===r?"sel-row":"")+"'><td>"+(start+pageList.indexOf(r)+1)+"</td><td class='patient'>"+who+"</td><td>"+mr+"</td><td>"+r.ref+"</td><td><span class='cat-tag'>"+esc(r.category)+"</span></td><td><span class='file-ic "+r.file.toLowerCase()+"'>"+r.file+"</span></td><td>"+r.pages+"</td><td>"+r.received+"</td><td><span class='pill "+STATUS[r.cat].pill+"'>"+STATUS[r.cat].label+"</span>"+tags+"</td><td><button class='view-btn' data-i='"+idx+"'>View</button></td></tr>";
   }).join("");
   $("noRows").style.display=pageList.length?"none":"block";
   $("showing").textContent=list.length?
@@ -968,8 +1343,24 @@ function markViewed(r){
     r.vTs=Math.max(DEMO_NOW_TS,r.rTs+1);
     if(r.rvTs&&r.vTs>r.rvTs)r.vTs=r.rvTs;
     r.viewed=fmtTs(r.vTs);
-    addAudit("#1d8fe0","Report viewed (not reviewed)",patients[r.p].name+" · "+r.category+" "+r.ref+" · "+CONSULTANT);
+    addAudit("#1d8fe0","Report viewed (not reviewed)",(isHeld(r)?"Identity check — not attached":patients[r.p].name)+" · "+r.category+" "+r.ref+" · "+CONSULTANT);
   }
+}
+
+function renderHeldControls(r){
+  var held=isHeld(r);
+  /* ALL controls in detail/actions area disabled pre-confirm: tabs, viewer,
+     download, action buttons, internal-note box, outcome/assign/template
+     selects, date fields, approval checkbox, save. Confirm-identity button
+     lives in the queue panel (outside #detailBody) and stays enabled. */
+  var ctrls=document.querySelectorAll("#detailBody button,#detailBody input,#detailBody select,#detailBody textarea");
+  for(var i=0;i<ctrls.length;i++){
+    ctrls[i].disabled=held;
+    ctrls[i].title=held?"Identity check — not attached. Confirm identity in the queue first.":"";
+  }
+  var note=$("heldControlsNote");
+  if(note){note.classList.toggle("show",held);
+    note.innerHTML=held?"<b>Identity check — not attached.</b> All controls here — Report Viewer, Download, Consultant Actions, internal note, outcome/assign/template selects, date fields and approval checkbox — are disabled until consultant/staff confirms identity in the identity-check queue above. Confirm identity first, then every control enables.":"";}
 }
 function openReport(r,explicit){
   current=r;page=1;zoom=100;selectedAction="";
@@ -980,16 +1371,16 @@ function openReport(r,explicit){
   var pt=patients[r.p];
   $("detailBody").style.display="block";
   $("detailEmpty").style.display="none";
-  $("dRef").textContent=r.ref;$("dName").textContent=pt.name;$("dMr").textContent=pt.mr;
-  $("dPhone").textContent=pt.phone;$("dCategory").textContent=r.category;
+  $("dRef").textContent=r.ref;$("dName").textContent=isHeld(r)?"Identity check — not attached":pt.name;$("dMr").textContent=isHeld(r)?"—":pt.mr;
+  $("dPhone").textContent=isHeld(r)?"—":pt.phone;$("dCategory").textContent=r.category;
   $("dStatus").textContent=STATUS[r.cat].label;$("dReceived").textContent=r.receivedFull;
   $("pageTotal").textContent=r.pages;$("pageNow").textContent=page;
   $("zoomLabel").textContent="100%";$("sheet").style.transform="scale(1)";
   var wrap=document.querySelector(".sheet-wrap");if(wrap)wrap.scrollTop=0;
   $("outcomeSelect").value=r.outcome||"";$("approveMsg").checked=false;$("templateSelect").value="";
-  renderLifecycle();renderSheet();renderInfoTab();renderHistoryTab();renderNotesTab();renderTimelineTab();
+  renderLifecycle();renderSheet();renderFileSafety();renderInfoTab();renderHistoryTab();renderNotesTab();renderTimelineTab();renderHeldControls(r);
   activateTab("viewer");
-  if(explicit)showToast("Opened "+r.ref+" ("+r.category+") — "+pt.name+". Viewed recorded; status stays "+STATUS[r.cat].label+".");
+  if(explicit)showToast("Opened "+r.ref+" ("+r.category+") — "+(isHeld(r)?"identity check, not attached to any patient":pt.name)+". Viewed recorded; status stays "+STATUS[r.cat].label+".");
 }
 function renderLifecycle(){
   if(!current)return;
@@ -1005,16 +1396,20 @@ function renderLifecycle(){
 /* ================= Distinct report sheet per category ================= */
 function sheetBody(r,pt){
   var head="<div class='clinic'><svg viewBox='0 0 24 24' fill='#0a8a5f'><path d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'/></svg>SYED MOHSIN ALI Clinic</div>";
-  var meta="<div class='meta'><div><b>Patient Name</b>: "+esc(pt.name)+"</div><div><b>MR Number</b>: "+pt.mr+"</div><div><b>Report Type</b>: "+esc(r.category)+"</div><div><b>Report Ref</b>: "+r.ref+"</div></div>";
+  var meta=isHeld(r)?"<div class='meta'><div><b>Patient Name</b>: Identity check — not attached</div><div><b>MR Number</b>: —</div><div><b>Report Type</b>: "+esc(r.category)+"</div><div><b>Report Ref</b>: "+r.ref+"</div></div>":"<div class='meta'><div><b>Patient Name</b>: "+esc(pt.name)+"</div><div><b>MR Number</b>: "+pt.mr+"</div><div><b>Report Type</b>: "+esc(r.category)+"</div><div><b>Report Ref</b>: "+r.ref+"</div></div>";
   var body="";
-  if(r.category==="ECG"){
+  if(isHeld(r)){
+    body="<h4>IDENTITY CHECK — NOT ATTACHED</h4>"+meta+
+    "<div class='finding'><b>Held in identity-check queue:</b> this synthetic report is <b>not attached to any patient</b>. No patient name, MR or phone is shown, and the report content is not opened for review until consultant/staff confirms identity in the queue above. Confirm identity first, then it attaches and shows normally.</div>"+
+    "<table><tr><th>Item</th><th>Detail</th></tr><tr><td>File</td><td>"+esc(r.file)+" · "+r.pages+" page(s) (synthetic)</td></tr><tr><td>Status</td><td>Exception — identity check</td></tr></table>";
+  }else if(r.category==="ECG"){
     body="<h4>12-LEAD ECG REPORT</h4>"+meta+
     "<div class='ecg-line'><svg viewBox='0 0 300 60' width='100%' height='60' preserveAspectRatio='none'><polyline points='0,30 30,30 40,18 50,42 58,30 85,30 95,8 105,52 113,30 145,30 155,18 165,42 173,30 205,30 215,8 225,52 233,30 265,30 275,18 285,42 300,30' fill='none' stroke='#e5322d' stroke-width='2'/></svg></div>"+
     "<table><tr><th>Parameter</th><th>Value</th></tr><tr><td>Heart rate</td><td>78 bpm (synthetic)</td></tr><tr><td>Rhythm</td><td>Sinus rhythm (synthetic)</td></tr><tr><td>QRS duration</td><td>92 ms (synthetic)</td></tr></table>"+
     "<div class='finding'><b>Machine summary (unverified):</b> synthetic ECG sample for demo layout only. Consultant interpretation required.</div>";
   }else if(r.category==="Echo"){
     body="<h4>ECHOCARDIOGRAM REPORT</h4>"+meta+
-    "<table><tr><th>Measurement</th><th>Value</th></tr><tr><td>Ejection fraction</td><td>55% (synthetic)</td></tr><tr><td>LV size</td><td>Normal range (synthetic)</td></tr><tr><td>Valves</td><td>No major leak noted (synthetic)</td></tr><tr><td>Pericardium</td><td>No effusion (synthetic)</td></tr></table>"+
+    "<table><tr><th>Measurement</th><th>Value</th></tr><tr><td>Ejection fraction</td><td>55% (synthetic)</td></tr><tr><td>LV size</td><td>Recorded in report (synthetic)</td></tr><tr><td>Valves</td><td>No major leak noted (synthetic)</td></tr><tr><td>Pericardium</td><td>No effusion (synthetic)</td></tr></table>"+
     "<div class='finding'><b>Impression (synthetic sample):</b> demo echo values only — consultant to confirm against original images.</div>";
   }else if(r.category==="Holter"){
     body="<h4>HOLTER MONITORING REPORT</h4>"+meta+
@@ -1022,12 +1417,12 @@ function sheetBody(r,pt){
     "<div class='finding'><b>Note:</b> pages 2–3 of this synthetic upload are unclear — clearer copy requested (Needs Info).</div>";
   }else if(r.category==="Stress Test"){
     body="<h4>EXERCISE STRESS TEST REPORT</h4>"+meta+
-    "<table><tr><th>Stage</th><th>Result</th></tr><tr><td>Duration</td><td>7 min 30 s (synthetic)</td></tr><tr><td>Peak heart rate</td><td>142 bpm (synthetic)</td></tr><tr><td>BP response</td><td>Normal rise (synthetic)</td></tr><tr><td>Symptoms</td><td>None reported (synthetic)</td></tr></table>"+
+    "<table><tr><th>Stage</th><th>Result</th></tr><tr><td>Duration</td><td>7 min 30 s (synthetic)</td></tr><tr><td>Peak heart rate</td><td>142 bpm (synthetic)</td></tr><tr><td>BP response</td><td>Recorded rise (synthetic)</td></tr><tr><td>Symptoms</td><td>None reported (synthetic)</td></tr></table>"+
     "<div class='finding'><b>Impression (synthetic sample):</b> demo stress-test values only.</div>";
   }else if(r.category==="Invasive Angiography"||r.category==="CT Coronary Angiography"){
     body="<h4>CORONARY ANGIOGRAPHY REPORT</h4>"+meta+
     "<table><tr><th>Vessel</th><th>Finding (synthetic)</th></tr><tr><td>LAD</td><td>Moderate narrowing — demo text</td></tr><tr><td>LCx</td><td>Mild narrowing — demo text</td></tr><tr><td>RCA</td><td>Patent — demo text</td></tr></table>"+
-    "<div class='finding'><b>Held in exception queue:</b> MR identity must be verified before this report is linked or acted on.</div>";
+    "<div class='finding'><b>Synthetic sample:</b> angiography layout for demo only — consultant reviews the original images and report.</div>";
   }else if(r.category==="Labs"){
     body="<h4>CARDIAC LABORATORY REPORT</h4>"+meta+
     "<table><tr><th>Test</th><th>Result (OCR)</th><th>Printed Reference</th></tr><tr><td>Lipid profile</td><td>Synthetic values</td><td>— not printed, no highlight</td></tr><tr><td>HbA1c</td><td><span class='hl'>6.8% (synthetic)</span></td><td>&lt; 5.7%</td></tr><tr><td>Creatinine</td><td>1.0 mg/dL (synthetic)</td><td>0.7 – 1.3</td></tr><tr><td>CBC</td><td>7.2 (synthetic)</td><td>4.0 – 11.0</td></tr></table>"+
@@ -1060,12 +1455,15 @@ function profileRows(pt){
    ["Antiplatelet / Anticoagulant (recorded only)",pt.antiplatelet],
    ["Allergies",pt.allergies],
    ["Clinic Measurements (record only, no interpretation)",pt.measure],
+   ["EF (consultant-recorded, source/date)",(cardioSummary[patients.indexOf(pt)]||{}).ef||"Not recorded yet"],
+   ["ECG Summary (consultant-recorded)",(cardioSummary[patients.indexOf(pt)]||{}).ecg||"Not recorded yet"],
    ["Investigation Timeline",pt.invest],["Next Follow-up / Test",pt.next],
    ["Identity","Verified MR link (synthetic demo) — grouping by patient_id + MR only, never name/phone"]
   ];
 }
 function renderInfoTab(){
   if(!current)return;
+  if(isHeld(current)){$("tab-info").innerHTML="<div class='warn-box'><b>Identity check — not attached.</b> Patient information, history, notes and timeline are not shown for this report until consultant/staff confirms identity in the identity-check queue. Nothing here is linked to a patient record yet.</div>";return;}
   var pt=patients[current.p];
   $("tab-info").innerHTML="<div class='kv'>"+profileRows(pt).map(function(r){
     return "<div><b>"+r[0]+"</b>"+esc(r[1])+"</div>";
@@ -1073,6 +1471,7 @@ function renderInfoTab(){
 }
 function renderHistoryTab(){
   if(!current)return;
+  if(isHeld(current)){$("tab-history").innerHTML="<div class='warn-box'><b>Identity check — not attached.</b> Patient information, history, notes and timeline are not shown for this report until consultant/staff confirms identity in the identity-check queue. Nothing here is linked to a patient record yet.</div>";return;}
   var pt=patients[current.p];
   $("tab-history").innerHTML="<b>Cardiology report history — "+esc(pt.name)+" ("+pt.mr+")</b>"+
    "<div style='color:var(--muted);font-size:12.5px;margin:4px 0 6px'>Grouped by verified patient_id + MR. Compare shows reports side by side only — the system never says better/worse.</div>"+
@@ -1119,6 +1518,7 @@ function patientTimeline(pt){
 }
 function renderTimelineTab(){
   if(!current)return;
+  if(isHeld(current)){$("tab-timeline").innerHTML="<div class='warn-box'><b>Identity check — not attached.</b> Patient information, history, notes and timeline are not shown for this report until consultant/staff confirms identity in the identity-check queue. Nothing here is linked to a patient record yet.</div>";return;}
   var pt=patients[current.p];
   $("tab-timeline").innerHTML="<b>Unified patient timeline — "+esc(pt.name)+" ("+pt.mr+")</b>"+
    "<div style='color:var(--muted);font-size:12.5px;margin:4px 0'>Har event ek hi verified patient record se linked hai (patient_id + MR). Synthetic demo events.</div>"+
@@ -1128,6 +1528,7 @@ function renderTimelineTab(){
 }
 function renderNotesTab(){
   if(!current)return;
+  if(isHeld(current)){$("tab-notes").innerHTML="<div class='warn-box'><b>Identity check — not attached.</b> Patient information, history, notes and timeline are not shown for this report until consultant/staff confirms identity in the identity-check queue. Nothing here is linked to a patient record yet.</div>";return;}
   var pt=patients[current.p];
   $("tab-notes").innerHTML="<b>Internal consultant notes — "+esc(pt.name)+"</b> <span class='tag internal'>Internal — never sent to patient</span><div style='height:10px'></div>"+
    pt.notes.map(function(n){
@@ -1142,7 +1543,7 @@ function activateTab(key){
 }
 var tabBtns=document.querySelectorAll("#tabs .tab");
 for(var tb=0;tb<tabBtns.length;tb++)
-  tabBtns[tb].addEventListener("click",function(){activateTab(this.getAttribute("data-tab"));});
+  tabBtns[tb].addEventListener("click",function(){if(this.disabled)return;activateTab(this.getAttribute("data-tab"));});
 
 /* Viewer controls */
 function setZoom(z){zoom=Math.max(50,Math.min(200,z));$("zoomLabel").textContent=zoom+"%";$("sheet").style.transform="scale("+(zoom/100)+")";}
@@ -1176,6 +1577,7 @@ for(var ab=0;ab<actionBtns.length;ab++){
 }
 $("saveBtn").addEventListener("click",function(){
   if(!current){showToast("No report selected in the current list.");return;}
+  if(isHeld(current)){showToast("Identity check — not attached. Confirm identity in the queue first; no action, note or patient message is possible before that.");return;}
   var tpl=$("templateSelect").value;
   if(!selectedAction&&!tpl){showToast("Select a consultant action first, then Save Action (demo).");return;}
   if(selectedAction==="Mark Reviewed"&&ROLE==="Clinic Staff"){
@@ -1210,9 +1612,9 @@ $("saveBtn").addEventListener("click",function(){
   }
   if($("deadlineInput").value)parts.push("deadline "+$("deadlineInput").value);
   if($("followupInput").value){pt.next="Next follow-up / test: "+$("followupInput").value+" (consultant-set)";parts.push("follow-up date set");}
-  if(note){pt.notes.unshift([note,CONSULTANT+" · Today, "+nowRiyadh()+" · INTERNAL"]);$("note").value="";parts.push("internal note saved");}
+  if(note){pt.notes.unshift([note,CONSULTANT+" · Today, "+nowKarachi()+" · INTERNAL"]);$("note").value="";parts.push("internal note saved");}
   if(tpl){
-    patientMessages.unshift({mr:pt.mr,body:tpl,status:"queued",when:"Today, "+nowRiyadh()});
+    patientMessages.unshift({mr:pt.mr,body:tpl,status:"queued",when:"Today, "+nowKarachi()});
     addAudit("#f97316","Approved template message queued",pt.name+" · "+current.ref+" · status queued — backend confirmation pending");
     parts.push("patient message QUEUED (not sent — backend confirmation pending)");
   }
@@ -1247,10 +1649,11 @@ var screenMeta={
  inbox:{title:"Cardiology Consultant Dashboard",sub:"Review patient cardiology reports and take appropriate action"},
  appointments:{title:"Appointments",sub:"Today's synthetic cardiology schedule — new consultation, follow-up, report review, post-procedure and telehealth"},
  calendar:{title:"Calendar",sub:"Google Calendar (demo design) — day off mark karein, patient chatbot/app us din appointment nahi lega"},
- patients:{title:"Patients",sub:"Synthetic cardiology patient list with history"}
+ patients:{title:"Patients & History",sub:"One patient profile + history flow — synthetic cardiology patients"},
+ help:{title:"Help / Guide",sub:"Consultant guide, patient guide, test preparation guides and demo walkthrough (synthetic)"}
 };
 function showScreen(key){
-  ["overview","inbox","appointments","calendar","patients"].forEach(function(k){
+  ["overview","inbox","appointments","calendar","patients","help"].forEach(function(k){
     $("screen-"+k).classList.toggle("active",k===key);
   });
   var links=document.querySelectorAll(".menu a[data-screen]");
@@ -1265,15 +1668,6 @@ var menuLinks=document.querySelectorAll(".menu a[data-screen]");
 for(var m=0;m<menuLinks.length;m++)
   menuLinks[m].addEventListener("click",function(e){e.preventDefault();showScreen(this.getAttribute("data-screen"));});
 $("burgerBtn").addEventListener("click",function(){$("app").classList.toggle("collapsed");});
-$("menuPatientHistory").addEventListener("click",function(e){
-  e.preventDefault();
-  if(patState.selected===null||patState.selected===undefined)patState.selected=0;
-  patState.search="";$("patSearch").value="";
-  showScreen("patients");renderPatients();renderPatDetail();
-  var d=$("patDetail");d.classList.add("flash");
-  d.scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(function(){d.classList.remove("flash");},1600);
-});
 
 /* ================= Overview ================= */
 function renderWeekChart(){
@@ -1305,7 +1699,7 @@ function renderApptChips(){
   var defs=[["all","All"],["scheduled","Scheduled"],["waiting","Waiting"],["inconsultation","In Consultation"],["completed","Completed"],["cancelled","Cancelled"],["noshow","No-show"]];
   $("apptChips").innerHTML=defs.map(function(d){
     var n=d[0]==="all"?appointments.length:appointments.filter(function(a){return a.cat===d[0];}).length;
-    return "<button class='chip"+(apptState.filter===d[0]?" active":"")+"' data-afilter='"+d[0]+"'>"+d[1]+" ("+n+")</button>";
+    return "<button class='chip"+(apptState.filter===d[0]?" active":"")+"' data-afilter='"+d[0]+"' title='"+d[1]+": appointments today in this status. Count = matching rows.'>"+d[1]+" ("+n+")</button>";
   }).join("");
   var chips=document.querySelectorAll("#apptChips .chip");
   for(var i=0;i<chips.length;i++)chips[i].addEventListener("click",function(){
@@ -1324,6 +1718,7 @@ function renderAppts(){
   });
   $("apptRows").innerHTML=html;
   $("apptNoRows").style.display=shown?"none":"block";
+  $("apptCountNote").textContent="Counts: All = every appointment today ("+appointments.length+") = New Consultation "+appointments.filter(function(a){return a.type==="New Cardiology Consultation";}).length+" + Follow-ups "+appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length+" + Report Review "+appointments.filter(function(a){return a.type==="Report Review";}).length+" (all statuses, incl. completed/cancelled/no-show). Status chips count rows in that status only.";
   $("apptShowing").textContent="Showing "+shown+" of "+appointments.length+" appointments (synthetic) · New Consultation: "+
     appointments.filter(function(a){return a.type==="New Cardiology Consultation";}).length+" · Follow-ups: "+
     appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length+" · Report Review: "+
@@ -1333,8 +1728,10 @@ $("apptSearch").addEventListener("input",function(){apptState.search=this.value;
 
 /* ================= Patients (own search state; counts = history length) ================= */
 function patientStatus(pt){
-  var r=reports.filter(function(x){return patients[x.p]===pt;})[0];
-  return r?{label:STATUS[r.cat].label,pill:STATUS[r.cat].pill}:{label:"No Reports",pill:"review"};
+  var r=reports.filter(function(x){return patients[x.p]===pt&&!isHeld(x);})[0];
+  if(r)return {label:STATUS[r.cat].label,pill:STATUS[r.cat].pill};
+  var held=reports.some(function(x){return patients[x.p]===pt&&isHeld(x);});
+  return held?{label:"Identity check pending — no report attached",pill:"exc"}:{label:"No Reports",pill:"review"};
 }
 function visiblePatients(){
   var q=patState.search.trim().toLowerCase();
@@ -1373,11 +1770,11 @@ function renderPatDetail(){
   }).join(""):"<p>No reports yet for this synthetic patient.</p>";
   $("patDetail").innerHTML="<h3>"+esc(pt.name)+" — Cardiology History</h3><p>MR: "+pt.mr+" · Phone: "+pt.phone+
    "<br>Identity: Verified MR link (synthetic) · Assigned consultant: "+CONSULTANT+
-   "<br>Reports on record: <b>"+pt.hist.length+"</b> · Current status: <b>"+st.label+"</b></p>"+
+   "<br>Reports on record: <b>"+pt.hist.length+"</b> (attached history rows only; identity-held reports excluded) · Current status: <b>"+st.label+"</b></p>"+
    "<div class='kv' style='margin-top:14px'>"+profileRows(pt).map(function(r){
      return "<div><b>"+r[0]+"</b>"+esc(r[1])+"</div>";
    }).join("")+"</div>"+
-   "<div class='hist'><b style='font-size:14px'>Report History ("+pt.hist.length+")</b>"+hist+"</div>"+
+   "<div class='hist'><b style='font-size:14px'>Report History ("+pt.hist.length+" attached)</b>"+hist+"</div>"+
    "<div class='hist'><b style='font-size:14px'>Unified Timeline</b><div class='timeline'>"+
    patientTimeline(pt).map(function(e){
      return "<div class='tl-item'><span class='tl-dot'></span><span><b>"+esc(e[0])+"</b> — "+esc(e[1])+"<small>"+esc(e[2])+"</small></span></div>";
@@ -1418,7 +1815,7 @@ function renderCalendar(){
     toggleDayOff(this.getAttribute("data-calday"));
   });
   var offCount=Object.keys(dayOffs).length;
-  var badge=$("calBadge");badge.textContent=offCount;badge.style.display=offCount?"flex":"none";
+  var badge=$("calBadge");badge.textContent=offCount;badge.style.display=offCount?"flex":"none";badge.title="Day-off days marked (demo): "+offCount;
   renderCalDetail();
 }
 function renderCalDetail(){
@@ -1438,17 +1835,29 @@ function renderCalDetail(){
    "<p style='margin-top:12px;color:var(--muted)'>Date dobara click karne se day off "+(off?"hat jayega (unmark)":"mark ho jayega")+". Har change audit/activity mein record hota hai.</p>";
 }
 function toggleDayOff(key){
-  calState.selected=key;
-  if(dayOffs[key]){
-    delete dayOffs[key];
-    addAudit("#0d9d63","Day off removed",calLabel(key)+" · "+CONSULTANT+" · chatbot/app availability wapas khul gayi (demo)");
-    showToast(calLabel(key)+" day off hata diya — chatbot/app is din appointment le sakega (demo state).");
-  }else{
-    dayOffs[key]=true;
-    addAudit("#e5322d","Day off marked",calLabel(key)+" · "+CONSULTANT+" · patient chatbot/app is din appointment book nahi karega (demo)");
-    showToast(calLabel(key)+" DAY OFF mark ho gaya — patient chatbot/app is din appointment nahi lega (demo).");
-  }
-  renderCalendar();
+  calState.selected=key;renderCalDetail();
+  var off=!!dayOffs[key],n=calApptCounts[key]||0;
+  var warn=n?("<div class='warn-box' style='margin-top:10px'><b>Warning:</b> is din "+n+" appointment(s) pehle se hain (synthetic) — woh affected hongi. Appointments khud cancel ya ghayab <b>nahi</b> hongi; staff unhein reschedule karega.</div>"):"";
+  openModal(off?"Remove day off?":"Mark day off?",
+   calLabel(key)+" — confirmation lazmi hai (demo).",
+   "<p style='font-size:13.5px;line-height:1.6'>"+(off
+     ?"Day off hatane se patient chatbot/app is din dobara appointment book kar sakega."
+     :"Day off mark karne se patient chatbot/app is din appointment book <b>nahi</b> karega.")+"</p>"+warn+
+   "<div class='close-row' style='display:flex;justify-content:flex-end;gap:8px;margin-top:14px'><button class='demo-btn' id='dayOffCancel'>Cancel</button><button class='demo-btn primary' id='dayOffConfirm'>"+(off?"Yes, remove day off":"Yes, mark day off")+" (demo)</button></div>");
+  $("dayOffCancel").addEventListener("click",function(){$("modalOverlay").classList.remove("show");showToast("Day-off change cancel — kuch change nahi hua.");});
+  $("dayOffConfirm").addEventListener("click",function(){
+    $("modalOverlay").classList.remove("show");
+    if(dayOffs[key]){
+      delete dayOffs[key];
+      addAudit("#0d9d63","Day off removed (confirmed)",calLabel(key)+" · "+CONSULTANT+" · chatbot/app availability wapas khul gayi (demo)"+(n?" · "+n+" existing appointment(s) unaffected":""));
+      showToast(calLabel(key)+" day off hata diya — chatbot/app is din appointment le sakega (demo state).");
+    }else{
+      dayOffs[key]=true;
+      addAudit("#e5322d","Day off marked (confirmed)",calLabel(key)+" · "+CONSULTANT+" · patient chatbot/app is din appointment book nahi karega (demo)"+(n?" · "+n+" existing appointment(s) NOT auto-cancelled":""));
+      showToast(calLabel(key)+" DAY OFF mark ho gaya — patient chatbot/app is din appointment nahi lega (demo)."+(n?" "+n+" existing appointment(s) cancel nahi hui.":""));
+    }
+    renderCalendar();
+  });
 }
 $("calPrev").addEventListener("click",function(){
   calState.month--;if(calState.month<0){calState.month=11;calState.year--;}clearToast();renderCalendar();
@@ -1467,8 +1876,8 @@ $("gcalBtn").addEventListener("click",function(){
     addAudit("#1769e8","Google Calendar connected (demo state)",CONSULTANT+" · synthetic only, asal connection go ahead par");
     showToast("Google Calendar demo state: Connected (synthetic). Asal connection Syed ke go ahead par hoga.");
   }else{
-    $("gcalStatus").innerHTML="Status: <b>Clinic calendar Google Calendar mein ban gaya hai</b> — SYED MOHSIN ALI Clinic (Asia/Riyadh). Dashboard se live sync backend ke through hoga, public demo mein Google access nahi dala gaya.";
-    this.textContent="Google Calendar: Clinic Calendar Ready";this.classList.remove("off");
+    $("gcalStatus").innerHTML="Status: <b>BLOCKED — live calendar API check ho raha hai…</b> Demo/fake calendar data istemal nahi hoga.";
+    this.textContent="Check Live Calendar";this.classList.remove("off");
     addAudit("#64748b","Google Calendar disconnected (demo state)",CONSULTANT);
     showToast("Google Calendar demo state: disconnected.");
   }
@@ -1478,7 +1887,7 @@ $("gcalBtn").addEventListener("click",function(){
 function renderNotifications(){
   var unread=notifications.filter(function(n){return !n.read;}).length;
   $("bellBadge").textContent=unread;
-  $("bellBadge").style.display=unread?"flex":"none";
+  $("bellBadge").style.display=unread?"flex":"none";$("bellBadge").title="Unread notifications: "+unread;
   $("notifList").innerHTML=notifications.map(function(n,i){
     return "<button class='notif-item"+(n.read?" read":"")+"' data-notif='"+i+"'><span class='unread-dot'></span><span><b>"+esc(n.title)+"</b><small>"+esc(n.body)+"<br>"+n.when+"</small></span></button>";
   }).join("");
@@ -1512,26 +1921,13 @@ function openModal(title,sub,bodyHtml){
 }
 $("modalClose").addEventListener("click",function(){$("modalOverlay").classList.remove("show");});
 $("modalOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+function unreadMessageCount(){return messages.filter(function(m){return !m.read;}).length;}
 function renderMessagesBadge(){
-  var unread=messages.filter(function(m){return !m.read;}).length;
+  var unread=unreadMessageCount();
   var b=$("msgBadge");b.textContent=unread;b.style.display=unread?"flex":"none";
+  b.title="Unread conversations: "+unread+" (badge clears only when a conversation is marked read)";
 }
-$("menuMessages").addEventListener("click",function(e){
-  e.preventDefault();
-  var body=messages.map(function(m){
-    return "<div class='note-item'><b>"+esc(m.from)+":</b> "+esc(m.body)+" <span class='msg-status'>"+esc(m.status)+"</span><small>"+m.when+(m.read?" · read":" · unread")+"</small></div>";
-  }).join("");
-  if(patientMessages.length){
-    body+="<b style='font-size:14px'>Consultant-approved patient messages</b><div style='height:8px'></div>"+
-     patientMessages.map(function(m){
-       return "<div class='note-item'>"+esc(m.body)+" <span class='msg-status'>"+m.status+"</span><small>"+m.mr+" · "+m.when+" · queued → sent → delivered → read / failed sirf backend status se; retry max 3, phir staff escalation; idempotency key duplicate rokta hai</small></div>";
-     }).join("");
-  }
-  openModal("Messages","Relevant conversation summary only (registration, upload context, appointment, consultant messages) — poori chat history nahi. Har access audit mein hai. Patient messages sirf consultant approval ke baad, backend confirmation par hi sent/delivered.",body);
-  messages.forEach(function(m){m.read=true;});
-  renderMessagesBadge();
-  addAudit("#64748b","Messages opened",CONSULTANT+" · role "+ROLE);
-});
+$("menuMessages").addEventListener("click",function(e){e.preventDefault();openMessages();});
 $("menuClinicInfo").addEventListener("click",function(e){
   e.preventDefault();
   openModal("Clinic Information","SYED MOHSIN ALI Clinic — Cardiology (synthetic demo)",
@@ -1539,14 +1935,7 @@ $("menuClinicInfo").addEventListener("click",function(e){
    "<div><b>Visit Types</b>New Cardiology Consultation / Follow-up / Report Review / Post-procedure / Telehealth · Follow-up</div><div><b>Report Categories</b>"+CATEGORIES.join(", ")+"</div></div>"+
    "<div class='chatbot-note'>Chatbot scope: booking, report upload and clinic information only. The chatbot gives no medical advice.</div>");
 });
-$("menuSettings").addEventListener("click",function(e){
-  e.preventDefault();
-  openModal("Settings","Demo settings — nothing is saved or sent.",
-   "<div class='kv'><div><b>Consultant</b>"+CONSULTANT+"</div><div><b>Access</b>Own assigned patients only</div>"+
-   "<div><b>Session</b>Auto-lock after 15 min inactivity (demo)</div><div><b>Live Login</b>Real credentials + MFA + role access (P1) required before live use</div>"+
-   "<div><b>Bulk Export</b>Not available — by design. Bulk patient-data export feature kabhi nahi banega.</div>"+
-   "<div><b>Medical Advice</b>System kabhi diagnosis, interpretation ya dose advice nahi deta.</div></div>");
-});
+$("menuSettings").addEventListener("click",function(e){e.preventDefault();openSettings();});
 $("menuAudit").addEventListener("click",function(e){
   e.preventDefault();
   openModal("Audit Logs","Every view, download and action is logged (synthetic demo).",
@@ -1612,12 +2001,12 @@ $("pmLogout").addEventListener("click",function(){
   $("profileMenu").classList.remove("show");lockDashboard("Logged out (demo).");
 });
 
-/* ================= Live clock (Riyadh) ================= */
+/* ================= Live clock (Asia/Karachi) ================= */
 function tickClock(){
   try{
     var now=new Date();
-    $("clockDate").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",day:"numeric",month:"short",year:"numeric"}).format(now);
-    $("clockTime").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);
+    $("clockDate").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",year:"numeric"}).format(now);
+    $("clockTime").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);
   }catch(e){
     $("clockDate").textContent=new Date().toDateString();
     $("clockTime").textContent=new Date().toLocaleTimeString();
@@ -1625,9 +2014,304 @@ function tickClock(){
 }
 tickClock();setInterval(tickClock,1000);
 
+
+/* ================= Add/remove list (Syed approved 29 Dec, synthetic demo) ================= */
+/* A1: patient data auto-sync status */
+var syncState={status:"stale",last:"Today, 09:15 AM (Asia/Karachi)"};
+function renderSync(){
+  var el=$("syncPanel");if(!el)return;
+  var box,btns="<button class='demo-btn primary' id='syncRetry'>Retry sync (demo)</button> <button class='demo-btn' id='syncFail'>Simulate failure (demo)</button>";
+  if(syncState.status==="ok")box="<div class='ok-box'><b>Status: Synced (demo).</b> Last successful sync: "+syncState.last+". Patient chatbot data and dashboard show the same synthetic record.</div>";
+  else if(syncState.status==="syncing")box="<div class='info-box'><b>Status: Syncing… (demo)</b> Last successful sync: "+syncState.last+". Data is not called fresh until sync completes.</div>";
+  else if(syncState.status==="failed")box="<div class='warn-box'><b>Warning: sync failed (demo).</b> Last successful sync: "+syncState.last+". Shown data may be out of date — it is <b>not fresh</b>. Retry, or staff follow-up if it keeps failing.</div>";
+  else box="<div class='warn-box'><b>Warning: sync is stale (demo).</b> Last successful sync: "+syncState.last+". Shown data may be out of date — it is <b>not fresh</b> until a new sync succeeds.</div>";
+  el.innerHTML="<h2>Patient Data Auto-Sync Status (demo)</h2><div class='sub'>One shared backend design: whatever the patient fills in the chatbot appears in this dashboard automatically. No live backend is connected in this demo. All times Asia/Karachi.</div>"+box+"<div style='margin-top:10px;display:flex;gap:8px;flex-wrap:wrap'>"+btns+"</div>";
+  $("syncRetry").addEventListener("click",function(){
+    syncState.status="syncing";renderSync();
+    setTimeout(function(){syncState.status="ok";syncState.last="Today, "+nowKarachi()+" (Asia/Karachi)";renderSync();addAudit("#0d9d63","Patient data sync succeeded (demo)","Synthetic sync retry");showToast("Demo sync complete. Last sync: "+syncState.last+".");},900);
+  });
+  $("syncFail").addEventListener("click",function(){
+    syncState.status="failed";renderSync();addAudit("#e5322d","Patient data sync failed (demo simulation)","Data marked stale, not fresh");
+    showToast("Demo: sync failed. Data is marked stale — never shown as fresh.");
+  });
+}
+/* A5: counts clarity — one label, one meaning, matching rows */
+function renderCounts(){
+  var el=$("countsStrip");if(!el)return;
+  var totalOnRecord=patients.reduce(function(a,pt){return a+pt.hist.length;},0);
+  var items=[
+   [totalOnRecord,"Total reports on record","Attached history rows, all patients (identity-held excluded)"],
+   [reports.length,"In inbox now","All inbox rows below, incl. identity-held shown not attached"],
+   [countCat("new"),"New","Awaiting review"],
+   [countCat("inreview"),"In Review","Opened, review in progress"],
+   [countCat("needs"),"Needs Info","Waiting for patient information"],
+   [pendingCount(),"Pending Review","New + In Review + Needs Info"],
+   [minePendingCount(),"My Pending","Assigned to me, awaiting my action: New + In Review + Needs Info; identity-held excluded"],
+   [countCat("reviewed"),"Reviewed (in inbox)","Review completed in this inbox"],
+   [urgentCount(),"Urgent","Consultant-flagged, not reviewed"],
+   [overdueCount(),"Overdue","Pending review over 24 hours"],
+   [identityQueue.length,"Identity-check queue","Not attached to any patient (= Exceptions rows)"]
+  ];
+  el.innerHTML=items.map(function(x){return "<div class='citem' title='"+x[1]+": "+x[2]+". Count = matching rows.'><b>"+x[0]+"</b>"+x[1]+"<br><small>"+x[2]+"</small></div>";}).join("");
+}
+/* A2: MR identity-check queue — never auto-attach */
+var identityQueue=[
+ {ref:"RPT-2604",typedMr:"MR-10629 (unverified)",name:"Name on upload: Usman Ali (unverified)",category:"Invasive Angiography",file:"PDF",when:"Yesterday, 01:44 PM",reason:"MR identity could not be verified against the patient record.",reportRef:"RPT-2604",attachTo:3},
+ {ref:"RPT-2611",typedMr:"MR-10428 (typed by patient)",name:"Name on upload: A. Khan (unverified)",category:"ECG",file:"JPG",when:"Today, 09:58 AM",reason:"Typed MR does not match any verified patient record (possible digit swap).",reportRef:"RPT-2611",attachTo:0},
+ {ref:"RPT-2612",typedMr:"MR-10712",name:"Name on upload: F. Noor (unverified)",category:"Labs",file:"DOCX",when:"Today, 10:05 AM",reason:"MR matches a record but the name on the upload does not match that record.",reportRef:"RPT-2612",attachTo:4}
+];
+function renderIdentityQueue(){
+  var el=$("identityQueue");if(!el)return;
+  var rows=identityQueue.length?identityQueue.map(function(q,i){
+    return "<div class='mini-item'><span class='mini-dot' style='background:#e5322d'></span><span><b>"+q.ref+" · "+esc(q.category)+" ("+q.file+")</b><small>"+esc(q.name)+" · Typed MR: "+esc(q.typedMr)+"<br>"+esc(q.reason)+" Received "+q.when+".</small></span><button class='demo-btn' data-identity='"+i+"'>Confirm identity &amp; attach (demo)</button></div>";
+  }).join(""):"<div class='ok-box'>Identity-check queue is empty (demo). Every report is attached to a verified patient record.</div>";
+  el.innerHTML="<h2>MR Identity-Check Queue ("+identityQueue.length+")</h2><div class='sub'>Wrong-MR / mismatch reports wait here and are <b>never auto-attached</b> to a patient. Only consultant/staff confirmation attaches a report to the verified patient record, with an audit entry.</div><div class='mini-list'>"+rows+"</div>";
+  var btns=el.querySelectorAll("[data-identity]");
+  for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){
+    var q=identityQueue[+this.getAttribute("data-identity")];if(!q)return;
+    var pt=patients[q.attachTo];
+    identityQueue.splice(identityQueue.indexOf(q),1);
+    var r=reports.filter(function(x){return x.ref===q.reportRef;})[0];
+    if(r){
+      r.p=q.attachTo;r.cat="new";r.backend="received-confirmed";r.identityHeld=false;
+      if(!pt.hist.some(function(h){return h[0]===r.ref;}))pt.hist.unshift([r.ref,r.category,r.receivedFull,"Awaiting Review"]);
+      else pt.hist.forEach(function(h){if(h[0]===r.ref)h[3]="Awaiting Review";});
+    }
+    addAudit("#0d9d63","Identity confirmed — report attached (demo)",q.ref+" attached to "+pt.name+" · "+pt.mr+" by "+CONSULTANT+" after identity confirmation");
+    renderInbox();renderPatients();renderPatDetail();if(current&&current.ref===q.ref)openReport(current,false);
+    showToast("Demo: "+q.ref+" identity confirmed and attached to "+pt.name+" ("+pt.mr+"). Audit entry recorded.");
+  });
+}
+/* A3: report file preview + scan status (safe preview states) */
+var scanByRef={"RPT-2601":"clean","RPT-2602":"clean","RPT-2603":"clean","RPT-2604":"clean","RPT-2605":"clean","RPT-2606":"clean","RPT-2607":"clean","RPT-2608":"scanning","RPT-2611":"clean","RPT-2612":"clean","RPT-2598":"clean","RPT-2599":"clean"};
+function scanTag(st){
+  var map={clean:["scan-clean","Scan: clean"],scanning:["scan-scanning","Scan: scanning…"],rejected:["scan-rejected","Scan: rejected — unsafe"],failed:["scan-failed","Scan: failed"]};
+  var m=map[st]||map.clean;return "<span class='scan-tag "+m[0]+"'>"+m[1]+"</span>";
+}
+function renderFileSafety(){
+  var el=$("fileSafety");if(!el||!current)return;
+  var r=current,st=scanByRef[r.ref]||"clean";
+  var cur="<p style='font-size:13px;margin:0 0 8px'><b>This report file:</b> "+r.ref+" · "+esc(r.file)+" · "+r.pages+" page(s) &nbsp;"+scanTag(st)+
+    (st==="scanning"?"<br><small>Preview stays locked until the scan finishes — the file cannot be opened yet (demo state).</small>":"<br><small>Safe preview shown in the viewer above. Original file opens only through the audited download flow.</small>")+"</p>";
+  var examples=[
+   ["PDF","report.pdf (synthetic)","clean","Safe preview in viewer"],
+   ["Image (JPG/PNG)","ecg-photo.jpg (synthetic)","clean","Safe preview in viewer"],
+   ["DOCX","referral-letter.docx (synthetic)","clean","Preview state: converted safe text preview shown — macros never run, original DOCX is not executed"],
+   ["ZIP","old-reports.zip (synthetic)","clean","Preview state: archive is NOT opened directly. Inner files listed first — ecg.pdf (212 KB, PDF, size/type OK) · echo.jpg (1.1 MB, JPG image, size/type OK) · notes.txt (4 KB, text, size/type OK). Each inner file is size/type checked and scanned before any preview; unsafe inner files stay blocked"],
+   ["HTML","lab-result.html (synthetic)","clean","Preview state: sanitized text only — e.g. \u201cLab result (synthetic text)\u201d. Scripts, links and formatting are stripped; raw HTML is never rendered"],
+   ["Any file","suspicious-upload (synthetic)","rejected","Rejected as unsafe — <b>cannot open</b>"],
+   ["Any file","scan-error-upload (synthetic)","failed","Scan failed — file held, staff retry; not opened"]
+  ];
+  el.innerHTML="<div class='info-box'><b>File preview &amp; scan status (demo)</b>"+(isHeld(r)?"<p style='font-size:13px;margin:0 0 8px'><b>Identity check — not attached:</b> file preview examples below are synthetic design states only; this held report is not linked to any patient.</p>":"")+cur+
+   "<table class='file-table'><tr><th>Type</th><th>Example (synthetic)</th><th>Scan status</th><th>Preview rule</th></tr>"+
+   examples.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+scanTag(x[2])+"</td><td>"+x[3]+"</td></tr>";}).join("")+
+   "</table><div style='margin-top:8px'><button class='demo-btn' disabled>Open unsafe file (blocked)</button> <small>Unsafe or unscanned files can never be opened from the dashboard.</small></div></div>";
+}
+/* A6: cardiology worklist + consultant-recorded EF / ECG summary */
+var cardioSummary=[
+ {ef:"Not recorded yet",ecg:"ECG summary not recorded yet — new ECG awaiting consultant review"},
+ {ef:"EF 55% — consultant-recorded from Echo RPT-2602 · source: echo report · recorded Yesterday",ecg:"ECG summary recorded 05 Dec 2026 (consultant note on file)"},
+ {ef:"Not recorded yet",ecg:"ECG summary recorded 15 Dec 2026 (consultant note on file)"},
+ {ef:"Not confirmed — identity check pending",ecg:"Not confirmed — identity check pending"},
+ {ef:"EF recorded from Echo RPT-2490 · source: echo report · recorded 18 Dec 2026",ecg:"ECG summary recorded 01 Dec 2026 (consultant note on file)"},
+ {ef:"Not recorded yet",ecg:"ECG summary recorded 02 Dec 2026 (consultant note on file)"},
+ {ef:"EF recorded in discharge summary RPT-2607 · recorded 27 Dec 2026",ecg:"ECG summary recorded during admission (synthetic)"},
+ {ef:"Not recorded yet",ecg:"ECG summary not recorded yet — first ECG awaiting consultant review"}
+];
+function worklistRow(r,kind){
+  var ageH=Math.round(ageHours(r));
+  var label=kind==="urgent"?"Urgent (consultant-flagged)":"Overdue — pending review "+ageH+"h (over 24h)";
+  return "<button class='mini-item' data-work='"+r.ref+"' style='text-align:left;background:none;border:0;cursor:pointer;font:inherit;width:100%'><span class='mini-dot' style='background:"+(kind==="urgent"?"#e5322d":"#f97316")+"'></span><span><b>"+r.ref+" · "+esc(r.category)+" — "+esc(patients[r.p].name)+"</b><small>"+label+" · "+STATUS[r.cat].label+" · received "+r.receivedFull+" (Asia/Karachi)</small></span><span class='when'>Open</span></button>";
+}
+function renderWorklist(){
+  var el=$("worklist");if(!el)return;
+  var urgentItems=reports.filter(isUrgent).sort(function(a,b){return a.rTs-b.rTs;});
+  el.innerHTML=urgentItems.length?urgentItems.map(function(r){return worklistRow(r,"urgent");}).join(""):"<div class='ok-box'>No urgent reports right now (demo).</div>";
+  var od=$("overdueWorklist");
+  if(od){
+    var overdueItems=reports.filter(isOverdue).sort(function(a,b){return a.rTs-b.rTs;});
+    od.innerHTML=overdueItems.length?overdueItems.map(function(r){return worklistRow(r,"overdue");}).join(""):"<div class='ok-box'>No overdue reports right now (demo).</div>";
+  }
+  var btns=document.querySelectorAll("[data-work]");
+  for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){
+    var ref=this.getAttribute("data-work");
+    var r=reports.filter(function(x){return x.ref===ref;})[0];if(!r)return;
+    inboxState.filter="all";inboxState.category="all";inboxState.search="";$("inboxSearch").value="";
+    inboxState.page=Math.floor(reports.indexOf(r)/inboxState.pageSize)+1;
+    showScreen("inbox");renderInbox();openReport(r,true);renderInbox();
+  });
+}
+/* C: notification settings (consultant choice, demo state) */
+var notifSettings={mode:"digest",times:["09:00","17:00"],urgentInstant:true};
+function openSettings(){
+  var m=notifSettings;
+  openModal("Settings","Demo settings — choices are kept in this demo session only; nothing is sent.",
+   "<div class='kv'><div><b>Consultant</b>"+CONSULTANT+"</div><div><b>Access</b>Own assigned patients only</div>"+
+   "<div><b>Session</b>Auto-lock after 15 min inactivity (demo)</div><div><b>Live Login</b>Real credentials + MFA + role access (P1) required before live use</div>"+
+   "<div><b>Clinic Timezone</b>Asia/Karachi — header clock, calendar, sync and digest times</div>"+
+   "<div><b>Bulk Export</b>Not available — by design. Bulk patient-data export feature kabhi nahi banega.</div>"+
+   "<div><b>Medical Advice</b>System kabhi diagnosis, interpretation ya dose advice nahi deta.</div></div>"+
+   "<h3 style='margin:16px 0 4px;font-size:15px'>Report Notifications (WhatsApp)</h3>"+
+   "<p style='font-size:13px;line-height:1.55;color:#3c4c5e;margin:0 0 6px'>Har report par alag notification <b>default band</b> hai — 1000 patients ki har report consultant ko pareshan karegi. Apni setting choose karein:</p>"+
+   "<label class='radio-row'><input type='radio' name='notifMode' value='instant'"+(m.mode==="instant"?" checked":"")+"><span><b>Instant</b> — har nayi report par foran notification.</span></label>"+
+   "<label class='radio-row'><input type='radio' name='notifMode' value='digest'"+(m.mode==="digest"?" checked":"")+"><span><b>Digest</b> — din mein 2 dafa summary (default 09:00 aur 17:00, Asia/Karachi). Apne time bhi set kar sakte hain:<br><input type='time' id='digestT1' value='"+m.times[0]+"'> <input type='time' id='digestT2' value='"+m.times[1]+"'></span></label>"+
+   "<label class='radio-row'><input type='radio' name='notifMode' value='off'"+(m.mode==="off"?" checked":"")+"><span><b>Off</b> — koi report notification nahi; dashboard mein sab dikhega.</span></label>"+
+   "<label class='radio-row'><input type='checkbox' id='urgentInstant'"+(m.urgentInstant?" checked":"")+"><span><b>Urgent reports hamesha foran</b> — consultant-flagged urgent par digest/off ke bawajood instant notification.</span></label>"+
+   "<div class='close-row' style='display:flex;justify-content:flex-end;margin-top:12px'><button class='demo-btn primary' id='notifSave'>Save notification setting (demo)</button></div>");
+  $("notifSave").addEventListener("click",function(){
+    var sel=document.querySelector("input[name='notifMode']:checked");
+    notifSettings.mode=sel?sel.value:"digest";
+    notifSettings.times=[$("digestT1").value||"09:00",$("digestT2").value||"17:00"];
+    notifSettings.urgentInstant=$("urgentInstant").checked;
+    addAudit("#1769e8","Notification setting changed (demo)",CONSULTANT+" · mode "+notifSettings.mode+(notifSettings.mode==="digest"?" at "+notifSettings.times.join(" & ")+" Asia/Karachi":"")+" · urgent instant "+(notifSettings.urgentInstant?"on":"off"));
+    $("modalOverlay").classList.remove("show");
+    showToast("Demo: notification setting saved — "+notifSettings.mode+(notifSettings.mode==="digest"?" ("+notifSettings.times.join(" & ")+")":"")+(notifSettings.urgentInstant?", urgent always instant.":"."));
+  });
+}
+/* D: message preview + approval (clinic number only, delivered on receipt) */
+var msgFlow={text:"",status:"awaiting approval"};
+function openMessages(){
+  var heldCurrent=current&&isHeld(current);
+  var pt=heldCurrent?null:(current?patients[current.p]:patients[0]);
+  var body="<p style='font-size:13px;margin:0 0 8px'><b>Unread conversations: <span id='msgUnreadCount'>"+unreadMessageCount()+"</span></b> — opening Messages does not clear the badge. A conversation counts as read only when you mark it read.</p>"+
+   messages.map(function(m,i){
+    return "<div class='note-item' id='msgItem"+i+"'><b>"+esc(m.from)+":</b> "+esc(m.body)+" <span class='msg-status'>"+esc(m.status)+"</span><small>"+m.when+(m.read?" · read":" · unread")+"</small>"+(m.read?"":" <button class='demo-btn' data-readmsg='"+i+"'>Mark read (demo)</button>")+"</div>";
+  }).join("");
+  if(patientMessages.length){
+    body+="<b style='font-size:14px'>Consultant-approved patient messages</b><div style='height:8px'></div>"+
+     patientMessages.map(function(m){
+       return "<div class='note-item'>"+esc(m.body)+" <span class='msg-status'>"+m.status+"</span><small>"+m.mr+" · "+m.when+" · queued → sent → delivered → read / failed sirf backend status se; retry max 3, phir staff escalation; idempotency key duplicate rokta hai</small></div>";
+     }).join("");
+  }
+  if(!pt){
+    body+="<div class='warn-box' style='margin-top:14px'><b>Identity check — not attached.</b> The selected report is not attached to any patient, so no patient message can be prepared for it. Confirm identity in the queue first.</div>";
+  }else body+="<h3 style='margin:16px 0 4px;font-size:15px'>Send Patient Message — Preview &amp; Approval (demo)</h3>"+
+   "<p style='font-size:13px;line-height:1.55;color:#3c4c5e;margin:0 0 8px'>To: <b>"+esc(pt.name)+" ("+pt.mr+")</b> · From: <b>clinic / assistant number</b>. Consultant ka personal number patient ko <b>kabhi nahi</b> dikhta. Bhejne se pehle exact preview aur consultant approval lazmi hai.</p>"+
+   "<textarea id='msgDraft' rows='3' style='width:100%;box-sizing:border-box;border:1px solid var(--line,#d7e0ea);border-radius:9px;padding:9px;font:inherit;font-size:13.5px' placeholder='Patient ko bhejna wala message likhein…'>"+esc(msgFlow.text)+"</textarea>"+
+   "<div style='font-size:12px;font-weight:800;color:#475569;margin:10px 0 5px'>EXACT PREVIEW — patient ko yehi dikhega</div>"+
+   "<div class='msg-bubble' id='msgPreview'>"+(msgFlow.text?esc(msgFlow.text):"<span style='color:#64748b'>Message likhein, preview yahan dikhega.</span>")+"</div>"+
+   "<p style='font-size:13px;margin:10px 0'>Status: <b id='msgStatus'>"+msgFlow.status+"</b> — “delivered” sirf receipt confirmation par dikhega, pehle nahi.</p>"+
+   "<div style='display:flex;gap:8px;flex-wrap:wrap'><button class='demo-btn primary' id='msgApprove'"+(msgFlow.text?"":" disabled")+">Approve &amp; queue (demo)</button>"+
+   "<button class='demo-btn' id='msgReceipt'"+(msgFlow.status==="approved / queued"?"":" disabled")+">Simulate receipt confirmation (demo)</button></div>";
+  openModal("Messages","Relevant conversation summary only — poori chat history nahi. Patient messages sirf consultant preview + approval ke baad, clinic/assistant number se, aur delivered sirf receipt confirmation par.",body);
+  renderMessagesBadge(); /* opening Messages never marks conversations read */
+  addAudit("#64748b","Messages opened",CONSULTANT+" · role "+ROLE+" · unread conversations "+unreadMessageCount());
+  var readBtns=document.querySelectorAll("[data-readmsg]");
+  for(var rb=0;rb<readBtns.length;rb++)readBtns[rb].addEventListener("click",function(){
+    var i=+this.getAttribute("data-readmsg");if(!messages[i]||messages[i].read)return;
+    messages[i].read=true;renderMessagesBadge();
+    var item=$("msgItem"+i);
+    if(item){var sm=item.querySelector("small");if(sm)sm.textContent=messages[i].when+" · read";this.remove();}
+    var uc=$("msgUnreadCount");if(uc)uc.textContent=unreadMessageCount();
+    addAudit("#64748b","Conversation marked read (demo)",messages[i].from+" · unread conversations now "+unreadMessageCount());
+  });
+  if(!pt)return;
+  $("msgDraft").addEventListener("input",function(){
+    msgFlow.text=this.value;
+    if(msgFlow.status!=="awaiting approval")msgFlow.status="awaiting approval";
+    $("msgPreview").textContent=this.value||"Message likhein, preview yahan dikhega.";
+    $("msgStatus").textContent=msgFlow.status;
+    $("msgApprove").disabled=!this.value.trim();
+    $("msgReceipt").disabled=true;
+  });
+  $("msgApprove").addEventListener("click",function(){
+    if(!msgFlow.text.trim())return;
+    msgFlow.status="approved / queued";
+    patientMessages.unshift({mr:pt.mr,body:msgFlow.text,status:"queued",when:"Today, "+nowKarachi()});
+    addAudit("#f97316","Patient message approved & queued (demo)",pt.name+" · "+pt.mr+" · from clinic/assistant number · personal number not shown");
+    $("msgStatus").textContent=msgFlow.status;
+    $("msgReceipt").disabled=false;
+    showToast("Demo: message approved and QUEUED from clinic/assistant number. Delivered nahi dikhaya gaya — receipt confirmation baaki hai.");
+  });
+  $("msgReceipt").addEventListener("click",function(){
+    msgFlow.status="delivered (receipt confirmed, demo)";
+    if(patientMessages.length)patientMessages[0].status="delivered (receipt confirmed, demo)";
+    addAudit("#0d9d63","Patient message delivered — receipt confirmed (demo)",pt.name+" · "+pt.mr);
+    $("msgStatus").textContent=msgFlow.status;
+    this.disabled=true;
+    showToast("Demo: receipt confirmation mil gayi — ab status delivered hai.");
+  });
+}
+
 /* ================= Init: opens on Overview ================= */
-renderInbox();renderOvAppts();renderActivity();renderAppts();renderPatients();renderNotifications();renderMessagesBadge();renderWeekChart();renderCalendar();
+renderInbox();renderOvAppts();renderActivity();renderAppts();renderPatients();renderNotifications();renderMessagesBadge();renderWeekChart();renderCalendar();renderSync();renderWorklist();
 showScreen("overview");
+</script>
+<style>@media(max-aspect-ratio:1/1){#gatewayImg{display:none!important}#gatewayBtn{display:none!important}#gatewayMobile{display:block!important}}</style>
+<style>.toast{position:static!important;transform:none!important;opacity:1!important;display:none;max-width:none!important;margin:0 0 12px;text-align:center}.toast.show{display:block}</style>
+<style>.login-card{width:440px!important;max-height:none;overflow:visible;padding:22px 28px 18px!important}.login-card p{font-size:13px!important;margin:6px 0 10px!important}.login-note{font-size:12px!important;padding:9px 11px!important}@media(max-width:640px){.login-card{width:100%!important;padding:18px 16px 14px!important}#ownerPhoto{width:88px!important;height:104px!important}}</style>
+<script>
+(function(){
+  var t=document.getElementById("toast"),m=document.querySelector("main.main");
+  if(t&&m)m.insertBefore(t,m.firstChild);
+  var op=document.getElementById("ownerPhoto"),av=document.querySelector(".avatar img");
+  if(op&&av)op.src=av.src;
+  var btn=document.getElementById("consultantUploadBtn"),inp=document.getElementById("consultantUpload"),list=document.getElementById("consultantUploadList");
+  if(!btn||!inp||!list)return;
+  var uploads=[]; /* session-persistent demo list */
+  function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function renderUploads(){
+    list.innerHTML=uploads.length?uploads.map(function(u){
+      return "<div style='padding:6px 0;border-bottom:1px solid var(--line)'><b>"+escHtml(u.name)+"</b> ("+u.mb+" MB) — "+u.status+"</div>";
+    }).join(""):"<div>No consultant uploads yet this session (demo).</div>";
+  }
+  renderUploads();
+  function processUpload(name,size){
+    var ok=/\.(pdf|jpe?g|png|docx)$/i.test(name),mb=(size/1048576).toFixed(2);
+    if(!ok||size>10*1048576){
+      uploads.unshift({name:name,mb:mb,status:"<b>Rejected (demo)</b> — sirf PDF/JPG/PNG/DOCX, max 10 MB. Scan: not run (rejected before scan)."});
+      renderUploads();
+      if(typeof addAudit==="function")addAudit("#e5322d","Consultant upload rejected (demo)",name+" · "+mb+" MB · wrong type or over 10 MB");
+      if(typeof showToast==="function")showToast("Upload rejected (demo): sirf PDF/JPG/PNG/DOCX, max 10 MB.");
+      return;
+    }
+    uploads.unshift({name:name,mb:mb,status:"Scan: clean (demo) · Status: uploaded by consultant · Published in guide (demo, synthetic)"});
+    renderUploads();
+    var pg=document.getElementById("publishedGuides");
+    if(pg){if(pg.querySelector("div")&&!pg.querySelector(".guide-card"))pg.innerHTML="";
+      var card=document.createElement("div");card.className="guide-card";
+      card.innerHTML="<h3>"+escHtml(name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "))+"</h3><span class='scan-tag'>Published · consultant upload (demo)</span><p>"+escHtml(name)+" · "+mb+" MB · Scan: clean (demo). Guide mein publish ho gaya hai — patient/consultant guide section mein dikhega (demo, synthetic).</p>";
+      pg.insertBefore(card,pg.firstChild);}
+    if(typeof showToast==="function")showToast("Consultant upload demo: file list mein add ho gayi");
+    if(typeof addAudit==="function")addAudit("#1769e8","Consultant upload (demo)",name+" · "+mb+" MB · scan clean (demo)");
+  }
+  btn.addEventListener("click",function(){
+    var f=inp.files&&inp.files[0];
+    if(!f){if(typeof showToast==="function")showToast("Pehle file choose karein (demo).");return;}
+    processUpload(f.name,f.size);
+    inp.value="";
+  });
+  /* Synthetic in-page examples — same flow, no real file needed */
+  var sv=document.getElementById("synthValidBtn"),se=document.getElementById("synthExeBtn"),sb=document.getElementById("synthBigBtn");
+  if(sv)sv.addEventListener("click",function(){processUpload("synthetic-guide.pdf",212*1024);});
+  if(se)se.addEventListener("click",function(){processUpload("synthetic-program.exe",512*1024);});
+  if(sb)sb.addEventListener("click",function(){processUpload("synthetic-large-guide.pdf",11*1048576);});
+})();
+</script>
+<script>
+(function(){var tok="";try{tok=sessionStorage.getItem("CLINIC_DASHBOARD_API_TOKEN")||"";}catch(e){}
+function hdr(){return tok?{Authorization:"Bearer "+tok}:{}}
+window.__calLive=false;
+function blocked(m){var el=document.getElementById("gcalStatus");if(el)el.innerHTML="Status: <b style='color:#b91c1c'>BLOCKED</b> — "+m+" Demo/fake data par wapas nahi jaya jayega.";}
+function check(){fetch("/api/calendar/status",{headers:hdr()}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+ if(j&&(j.live_verified||j.status==="live_verified"||j.ok)){window.__calLive=true;var el=document.getElementById("gcalStatus");if(el)el.innerHTML="Status: <b>Live calendar connected</b> · Asia/Karachi · shared with patient chatbot.";}
+ else blocked("live calendar credentials/API host par available nahi.");
+}).catch(function(){blocked("calendar API reachable nahi / credentials host par nahi.");});}
+document.addEventListener("DOMContentLoaded",check);
+var b=document.getElementById("gcalBtn");if(b)b.addEventListener("click",function(e){e.stopImmediatePropagation();check();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#dayOffConfirm,#dayOffRemove");if(t&&!window.__calLive){e.preventDefault();e.stopPropagation();blocked("day-off API se hi mark hoga; live API blocked hai.");if(window.showToast)showToast("BLOCKED: live calendar API available nahi — day-off demo mein mark nahi hua.");}},true);
+})();
+</script>
+<script>
+window.clinicApi=(function(){var tok="";try{tok=sessionStorage.getItem("CLINIC_DASHBOARD_API_TOKEN")||"";}catch(e){}
+function call(m,path,body){return fetch(path,{method:m,headers:Object.assign({"Content-Type":"application/json"},tok?{Authorization:"Bearer "+tok}:{}),body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+return{get:function(p){return call("GET",p);},post:function(p,b){return call("POST",p,b);},patch:function(p,b){return call("PATCH",p,b);},put:function(p,b){return call("PUT",p,b);},del:function(p,b){return call("DELETE",p,b);},
+overview:function(){return this.get("/api/dashboard/overview");},patients:function(){return this.get("/api/patients");},patient:function(id){return this.get("/api/patients/"+encodeURIComponent(id));},
+appointments:function(){return this.get("/api/appointments");},reports:function(){return this.get("/api/reports");},report:function(id){return this.get("/api/reports/"+encodeURIComponent(id));},
+reportStatus:function(id,st){return this.patch("/api/reports/"+encodeURIComponent(id)+"/status",{status:st});},
+messages:function(){return this.get("/api/messages");},msgPreview:function(b){return this.post("/api/messages/preview",b);},msgApprove:function(b){return this.post("/api/messages/approve",b);},
+notifGet:function(){return this.get("/api/notifications/settings");},notifPut:function(b){return this.put("/api/notifications/settings",b);},
+guideUpload:function(b){return this.post("/api/guide/upload",b);}};})();
 </script>
 </body>
 </html>
