@@ -24,6 +24,18 @@ try:
    items.append({"title":t,"source":"ACC/AHA","url":"https://doi.org/"+r["doi"],"year":str(r.get("pubYear",""))})
 except Exception as e: print("AHA fallback failed",e)
 
+ORGS=[("WHO","World Health Organization"),("NICE","National Institute for Health and Care Excellence"),("ADA","American Diabetes Association"),("KDIGO","KDIGO"),("IDSA","Infectious Diseases Society of America"),("SCCM","Society of Critical Care Medicine"),("CDC","Centers for Disease Control and Prevention"),("AAP","American Academy of Pediatrics"),("ACOG","American College of Obstetricians and Gynecologists"),("AACN","American Association of Critical-Care Nurses"),("ANA","American Nurses Association"),("Saudi MOH","Saudi Ministry of Health")]
+BAD=("technology-supported","unchanged since","reflections","what is new","comparison","audit","impact of","overview of","highlights","life cycle","adoption","evaluation","before and after","why the","new clinical practice guideline from","reply","correction","appraisal","commentary","implementation","concordance","companion","author response","trends","retrieval","adherence")
+for src,org in ORGS:
+ q=urllib.parse.quote(f'TITLE:"guideline" AND "{org}"')
+ try:
+  d=json.loads(fetch("https://www.ebi.ac.uk/europepmc/webservices/rest/search?query="+q+"&format=json&pageSize=25"))
+  for r in d["resultList"]["result"]:
+   t=r.get("title","").strip()
+   if str(r.get("pubYear",""))>="2025" and "guideline" in t.lower() and org.lower() in t.lower() and not any(b in t.lower() for b in BAD) and r.get("doi"):
+    items.append({"title":t,"source":src,"url":"https://doi.org/"+r["doi"],"year":str(r.get("pubYear",""))})
+ except Exception as e: print(src,"failed",e)
+
 seen=set();out=[]
 for i in items:
  k=i["title"].lower()
