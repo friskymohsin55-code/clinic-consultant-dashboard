@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T15:31:10.615212+00:00",
+  "updated_at": "2026-12-29T15:45:09.527981+00:00",
   "auto_publish": true,
   "approval_required": false,
   "guidelines": [
@@ -34,6 +34,78 @@
       "year": "2026"
     },
     {
+      "title": "World Health Organization Guideline on the Use and Indications of Glucagon-Like Peptide-1 Therapies for the Treatment of Obesity in Adults.",
+      "source": "WHO",
+      "url": "https://doi.org/10.1001/jama.2025.24288",
+      "year": "2026"
+    },
+    {
+      "title": "2026 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Antiviral Treatment for Mild to Moderate COVID-19 in Infants, Children, and Adolescents.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciag616",
+      "year": "2026"
+    },
+    {
+      "title": "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Baricitinib vs. Tocilizumab.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciaf681",
+      "year": "2026"
+    },
+    {
+      "title": "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America on Group A Streptococcal Pharyngitis: Risk Assessment Using Clinical Scoring Systems in Children and Adults.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciaf668",
+      "year": "2026"
+    },
+    {
+      "title": "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Antiviral Treatment for Mild to Moderate COVID-19 in Adults.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciaf680",
+      "year": "2026"
+    },
+    {
+      "title": "Clinical Practice Guidelines by Infectious Diseases Society of America: 2025 Guideline on Management and Treatment of Complicated Urinary Tract Infections-Selection of Antibiotic Therapy for Complicated Urinary Tract Infections.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciaf460",
+      "year": "2026"
+    },
+    {
+      "title": "Clinical Practice Guideline by the Infectious Diseases Society of America and the Pediatric Infectious Diseases Society: 2026 Guideline Update on The Management of Community-Acquired Pneumonia in Infants and Children Older than 3 Months of Age.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciag186",
+      "year": "2026"
+    },
+    {
+      "title": "2026 Clinical Practice Guideline Update by the Infectious Diseases Society of America and the Pediatric Infectious Diseases Society on The Management of Community-acquired Pneumonia in Infants and Children Older than 3 Months of Age: The Choice of Chest Tube Size.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciag190",
+      "year": "2026"
+    },
+    {
+      "title": "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Abatacept.",
+      "source": "IDSA",
+      "url": "https://doi.org/10.1093/cid/ciaf354",
+      "year": "2026"
+    },
+    {
+      "title": "Treatment of Antithrombotic-Associated Intracranial Hemorrhage in Adults: A Focused Guideline Update from the Neurocritical Care Society and the Society of Critical Care Medicine\u00a0\u200b",
+      "source": "SCCM",
+      "url": "https://doi.org/10.21203/rs.3.rs-8928593/v1",
+      "year": "2026"
+    },
+    {
+      "title": "Treatment of Antithrombotic-Associated Intracranial Hemorrhage in Adults: A Focused Guideline Update from the Neurocritical Care Society and the Society of Critical Care Medicine.",
+      "source": "SCCM",
+      "url": "https://doi.org/10.1007/s12028-026-02601-4",
+      "year": "2026"
+    },
+    {
+      "title": "American Thoracic Society/Centers for Disease Control and Prevention/European Respiratory Society/Infectious Diseases Society of America (ATS/CDC/ERS/IDSA) Updated Guideline on the Treatment of Tuberculosis.",
+      "source": "CDC",
+      "url": "https://doi.org/10.1093/cid/ciaf066",
+      "year": "2026"
+    },
+    {
       "title": "2025 ESC Guidelines for the management of cardiovascular disease and pregnancy",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiovascular-diseases-during-pregnancy-management-of/",
@@ -55,6 +127,18 @@
       "title": "2025 ESC/EACTS Guidelines for the management of valvular heart disease",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/valvular-heart-disease/",
+      "year": "2025"
+    },
+    {
+      "title": "Executive Summary-Society of Critical Care Medicine and American Society of Health-System Pharmacists Guideline for the Prevention of Stress-Related Gastrointestinal Bleeding in Critically Ill Adults.",
+      "source": "SCCM",
+      "url": "https://doi.org/10.1093/ajhp/zxaf165",
+      "year": "2025"
+    },
+    {
+      "title": "Executive Summary-Society of Critical Care Medicine Guideline and American Society of Health-System Pharmacists for the Prevention of Stress-Related Gastrointestinal Bleeding in Critically Ill Adults: Erratum.",
+      "source": "SCCM",
+      "url": "https://doi.org/10.1097/ccm.0000000000006683",
       "year": "2025"
     },
     {
