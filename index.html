@@ -1821,11 +1821,7 @@ function renderCalendar(){
 function renderCalDetail(){
   var key=calState.selected,off=!!dayOffs[key],n=calApptCounts[key]||0;
   var list="";
-  if(key==="2026-12-29"){
-    list="<div class='mini-list'>"+appointments.slice(0,5).map(function(a){
-      return "<div class='mini-item'><span class='mini-dot' style='background:#1769e8'></span><span><b>"+esc(patients[a.p].name)+"</b><small>"+a.type+" · "+a.status+"</small></span><span class='when'>"+a.time+"</span></div>";
-    }).join("")+"</div>";
-  }
+  /* live API blocked: no synthetic side appointment list */
   $("calDetail").innerHTML="<h3>"+calLabel(key)+(off?" — Day Off":"")+"</h3>"+
    (off
      ?"<p><b>Blocked.</b> Patient chatbot/app is din appointment book nahi karega — availability isi Google Calendar se aayegi (live connection Syed ke go ahead par).</p>"+
