@@ -892,6 +892,11 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
       <div class="panel panel-pad" style="margin-top:18px">
         <h2>Help / Guide — Demo</h2>
         <div class="sub">Guides for the synthetic demo. Nothing here is live, and no guide gives medical advice — clinical decisions belong to the consultant.</div>
+        <div class="guide-card" style="margin:12px 0" id="latestGuidelines">
+          <h3 style="margin:0 0 6px">Latest Guidelines <span style="background:#0d9d63;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px">AUTO-PUBLISH ON</span></h3>
+          <p style="margin:0 0 8px">Official cardiology guidelines (ESC, AHA/ACC) backend roz automatically check karega. Nayi guideline/update aate hi yahan khud publish ho jayegi — approval nahi, consultant ko dhundna nahi parega. Har card par title, date, source aur official link hoga; purani par Updated/Superseded lag jayega.</p>
+          <div id="guidelinesList" style="color:#64748b;font-size:13px">Status: <b>BLOCKED</b> — backend guideline job live hote hi latest guidelines yahan automatically aayengi. Demo/fake guideline nahi dikhayi jayegi.</div>
+        </div>
         <div class="guide-card" style="margin:12px 0">
           <h3 style="margin:0 0 6px">Consultant Upload (Demo)</h3>
           <p style="margin:0 0 8px">Consultant chahe to khud bhi kuch upload kar sakta hai — guide, test preparation sheet ya clinic document. Demo mein file asal mein kahin nahi jati; sirf naam, type aur size check hota hai (PDF/JPG/PNG/DOCX, max 10 MB), phir scan status ke saath neeche list mein aa jata hai.</p>
