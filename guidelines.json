@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T14:28:00.933511+00:00",
+  "updated_at": "2026-12-29T14:55:14.833850+00:00",
   "auto_publish": true,
   "approval_required": false,
   "guidelines": [
@@ -19,6 +19,18 @@
       "title": "2026 ESC Guidelines for the management of heart failure",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure/",
+      "year": "2026"
+    },
+    {
+      "title": "2026 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines.",
+      "source": "ACC/AHA",
+      "url": "https://doi.org/10.1161/cir.0000000000001499",
+      "year": "2026"
+    },
+    {
+      "title": "2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+      "source": "ACC/AHA",
+      "url": "https://doi.org/10.1161/cir.0000000000001498",
       "year": "2026"
     },
     {
