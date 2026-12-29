@@ -897,6 +897,8 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
             <button class="connect-btn" id="synthBigBtn" type="button">Synthetic oversize 11MB (demo)</button>
           </div>
           <div id="consultantUploadList" style="margin-top:8px"></div>
+          <h4 style="margin:14px 0 8px">Published in Guide (demo)</h4>
+          <div class="guide-grid" id="publishedGuides"><div style="color:#64748b;font-size:13px">Abhi kuch publish nahi hua — consultant upload karte hi yahan guide card ban jayega.</div></div>
         </div>
         <div class="guide-grid">
           <details class="guide-card" open>
@@ -2255,6 +2257,11 @@ showScreen("overview");
     }
     uploads.unshift({name:name,mb:mb,status:"Scan: clean (demo) · Status: uploaded by consultant · Published in guide (demo, synthetic)"});
     renderUploads();
+    var pg=document.getElementById("publishedGuides");
+    if(pg){if(pg.querySelector("div")&&!pg.querySelector(".guide-card"))pg.innerHTML="";
+      var card=document.createElement("div");card.className="guide-card";
+      card.innerHTML="<h3>"+escHtml(name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "))+"</h3><span class='scan-tag'>Published · consultant upload (demo)</span><p>"+escHtml(name)+" · "+mb+" MB · Scan: clean (demo). Guide mein publish ho gaya hai — patient/consultant guide section mein dikhega (demo, synthetic).</p>";
+      pg.insertBefore(card,pg.firstChild);}
     if(typeof showToast==="function")showToast("Consultant upload demo: file list mein add ho gayi");
     if(typeof addAudit==="function")addAudit("#1769e8","Consultant upload (demo)",name+" · "+mb+" MB · scan clean (demo)");
   }
