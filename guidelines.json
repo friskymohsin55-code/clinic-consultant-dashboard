@@ -1,96 +1,96 @@
 {
-  "updated_at": "2026-12-29T14:20:01.939370+00:00",
+  "updated_at": "2026-12-29T14:28:00.933511+00:00",
   "auto_publish": true,
   "approval_required": false,
   "guidelines": [
     {
       "title": "2026 ESC Guidelines on Cardiac Rehabilitation",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiac-rehabilitation/",
       "year": "2026"
     },
     {
       "title": "2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-chronic-kidney-disease/",
       "year": "2026"
     },
     {
       "title": "2026 ESC Guidelines for the management of heart failure",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure/",
       "year": "2026"
     },
     {
       "title": "2025 ESC Guidelines for the management of cardiovascular disease and pregnancy",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiovascular-diseases-during-pregnancy-management-of/",
       "year": "2025"
     },
     {
       "title": "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/dyslipidaemias/",
       "year": "2025"
     },
     {
       "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/myocarditis-and-pericarditis/",
       "year": "2025"
     },
     {
       "title": "2025 ESC/EACTS Guidelines for the management of valvular heart disease",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/valvular-heart-disease/",
       "year": "2025"
     },
     {
       "title": "2024 ESC Guidelines for the management of atrial fibrillation",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/atrial-fibrillation/",
       "year": "2024"
     },
     {
       "title": "2024 ESC Guidelines for the management of chronic coronary syndromes",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/chronic-coronary-syndromes/",
       "year": "2024"
     },
     {
       "title": "2024 ESC Guidelines for the Management of Elevated Blood Pressure and Hypertension",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension/",
       "year": "2024"
     },
     {
       "title": "2024 ESC Guidelines for the management of peripheral arterial and aortic diseases",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/peripheral-arterial-and-aortic-diseases/",
       "year": "2024"
     },
     {
       "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/",
       "year": "2023"
     },
     {
       "title": "2023 ESC Guidelines for the management of cardiomyopathies",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiomyopathy/",
       "year": "2023"
     },
     {
       "title": "2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-and-diabetes/",
       "year": "2023"
     },
     {
       "title": "2023 ESC Guidelines for the management of endocarditis",
       "source": "ESC",
-      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/endocarditis/",
       "year": "2023"
     }
   ]
