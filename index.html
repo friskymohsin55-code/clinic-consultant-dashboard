@@ -473,15 +473,20 @@ details.guide-card summary{cursor:pointer;font-weight:800;font-size:15px;color:#
 @media(orientation:landscape) and (max-height:600px) and (min-width:641px){.hero{min-height:auto;padding-top:24px;padding-bottom:24px}.portrait{height:340px}.site-header{height:64px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-/* elegant compact override */
-.site-header{height:66px}.brand-mark{width:42px;height:42px}.brand-copy strong{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:19px;letter-spacing:.06em}
-.hero{min-height:auto;padding:clamp(24px,3.5vw,44px) clamp(20px,6vw,90px) 32px}
-.portrait{height:clamp(300px,38vw,460px)}.portrait-wrap{max-width:400px}
-h1{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:.01em}
-.intro{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(16px,1.6vw,20px);font-style:italic}
-.role{font-size:clamp(13px,1.3vw,16px)}.values{margin:20px 0 22px}.login-button{min-height:54px;font-size:15px;width:min(100%,380px)}
-.footer-strip{padding:18px clamp(20px,6vw,90px)}
-@media(max-width:640px){.portrait{height:290px}.portrait-wrap{max-width:260px}h1{font-size:clamp(30px,9vw,40px)}.hero{padding:22px 18px 28px}}
+/* elegant compact + fit 100% laptop */
+.site-header{height:60px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:18px;letter-spacing:.06em}
+.hero{min-height:0;height:calc(100dvh - 60px - 64px);display:flex;align-items:center;padding:18px clamp(20px,6vw,90px)}
+.hero-grid{width:100%}
+.portrait{height:min(62dvh,500px)}.portrait-wrap{max-width:360px}
+h1{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(30px,3.6vw,48px);font-weight:700;margin:10px 0 8px}
+.intro{font-family:&#x27;Cormorant Garamond&#x27;,serif;font-size:clamp(15px,1.5vw,19px);font-style:italic}
+.role{font-size:clamp(12px,1.2vw,15px)}.accent-rule{margin:14px 0}.values{margin:16px 0 18px}
+.login-button{min-height:50px;font-size:14px;width:min(100%,360px)}
+.footer-strip{height:64px;padding:10px clamp(20px,6vw,90px);align-items:center}
+.site-footer{display:none}
+@media(max-width:900px){.portrait{height:min(56dvh,430px)}}
+@media(max-width:640px){.hero{height:auto;min-height:calc(100dvh - 68px);padding:20px 18px 26px}.portrait{height:280px}.portrait-wrap{max-width:250px}h1{font-size:clamp(28px,9vw,38px)}.footer-strip{height:auto}}
+@media(max-height:700px) and (min-width:641px){.portrait{height:52dvh}h1{font-size:clamp(26px,3vw,40px)}.intro{font-size:15px}.values{margin:12px 0 14px}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
