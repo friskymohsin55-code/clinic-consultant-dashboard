@@ -23,11 +23,24 @@ try:
   if not t.startswith("Expression of Concern") and "Joint Committee on Clinical Practice Guidelines" in t and r.get("doi"):
    items.append({"title":t,"source":"ACC/AHA","url":"https://doi.org/"+r["doi"],"year":str(r.get("pubYear",""))})
 except Exception as e: print("AHA fallback failed",e)
+
+# All requested guideline bodies via Europe PMC fallback
+ORGS=[("WHO","World Health Organization"),("NICE","NICE guideline"),("ADA","American Diabetes Association"),("KDIGO","KDIGO"),("IDSA","Infectious Diseases Society of America"),("SCCM","Society of Critical Care Medicine"),("CDC","Centers for Disease Control and Prevention"),("AAP","American Academy of Pediatrics"),("ACOG","American College of Obstetricians and Gynecologists"),("AACN","American Association of Critical-Care Nurses"),("ANA","American Nurses Association"),("Saudi MOH","Saudi Ministry of Health")]
+for name,term in ORGS:
+ try:
+  q=urllib.parse.quote(f'TITLE:"Guideline" AND "{term}" AND FIRST_PDATE:[2023-01-01 TO 2026-12-31]')
+  d=json.loads(fetch(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={q}&format=json&pageSize=10"))
+  c=0
+  for r in d["resultList"]["result"]:
+   t=r.get("title","").strip()
+   if "Guideline" in t and r.get("doi") and c<3 and not any(x in t for x in ["Evaluating","Compliance","Commentary","Protocol"]):
+    items.append({"title":t,"source":name,"url":"https://doi.org/"+r["doi"],"year":str(r.get("pubYear",""))});c+=1
+ except Exception as e: print(name,"failed",e)
 seen=set();out=[]
 for i in items:
  k=i["title"].lower()
  if k not in seen: seen.add(k);out.append(i)
-out=sorted(out,key=lambda x:x["year"],reverse=True)[:40]
+out=sorted(out,key=lambda x:x["year"],reverse=True)[:80]
 data={"updated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"auto_publish":True,"approval_required":False,"guidelines":out}
 open("guidelines.json","w").write(json.dumps(data,indent=2))
 print(len(out),"guidelines")
