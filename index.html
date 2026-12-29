@@ -393,6 +393,12 @@ table{font-size:13px}th{font-size:12.5px;padding:8px 10px}td{padding:10px}
  .cal-day small{font-size:9.5px}.chart{height:132px;gap:7px}
 }
 @media(pointer:coarse){.menu a,.chip,.tab,.pages button,.view-btn,.cal-nav button{min-height:40px}}
+/* Sidebar scroll fix — full sidebar reachable on short screens (Syed 29 Dec) */
+.sidebar{height:100dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:99px}
+.sidebar>*{flex-shrink:0}
+@media(max-width:820px){.sidebar{height:auto;overflow:visible}}
 </style>
 </head>
 <body class="locked">
