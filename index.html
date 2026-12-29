@@ -898,18 +898,13 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
           <input id="guideSearch" placeholder="Guideline search karo — WHO, ESC, diabetes..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0"><div id="guideSources" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"></div><div id="guidelinesList" style="color:#64748b;font-size:13px">Latest guidelines load ho rahi hain…</div>
         </div>
         <div class="guide-card" style="margin:12px 0">
-          <h3 style="margin:0 0 6px">Consultant Upload (Demo)</h3>
-          <p style="margin:0 0 8px">Consultant chahe to khud bhi kuch upload kar sakta hai — guide, test preparation sheet ya clinic document. Demo mein file asal mein kahin nahi jati; sirf naam, type aur size check hota hai (PDF/JPG/PNG/DOCX, max 10 MB), phir scan status ke saath neeche list mein aa jata hai.</p>
+          <h3 style="margin:0 0 6px">Consultant Upload</h3>
+          <p style="margin:0 0 8px">Guide ya clinic document upload karo — publish ho jayega, approval nahi. PDF/JPG/PNG/DOCX, max 10 MB.</p>
           <input type="file" id="consultantUpload" accept=".pdf,.jpg,.jpeg,.png,.docx" style="max-width:100%">
-          <button class="connect-btn" id="consultantUploadBtn" type="button">Upload (Demo)</button>
-          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
-            <span style="font-size:13px;color:#64748b;align-self:center">No real file needed — synthetic examples:</span>
-            <button class="connect-btn" id="synthValidBtn" type="button">Synthetic valid PDF (demo)</button>
-            <button class="connect-btn" id="synthExeBtn" type="button">Synthetic wrong type .exe (demo)</button>
-            <button class="connect-btn" id="synthBigBtn" type="button">Synthetic oversize 11MB (demo)</button>
-          </div>
+          <button class="connect-btn" id="consultantUploadBtn" type="button">Upload</button>
+          
           <div id="consultantUploadList" style="margin-top:8px"></div>
-          <h4 style="margin:14px 0 8px">Published in Guide (demo)</h4>
+          <h4 style="margin:14px 0 8px">Published in Guide</h4>
           <div class="guide-grid" id="publishedGuides"><div style="color:#64748b;font-size:13px">Abhi kuch publish nahi hua — consultant upload karte hi yahan guide card ban jayega.</div></div>
         </div>
         <div class="guide-grid">
