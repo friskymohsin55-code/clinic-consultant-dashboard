@@ -768,6 +768,13 @@ details.guide-card summary{cursor:pointer;font-weight:800;font-size:15px;color:#
       <div class="panel panel-pad" style="margin-top:18px">
         <h2>Help / Guide — Demo</h2>
         <div class="sub">Guides for the synthetic demo. Nothing here is live, and no guide gives medical advice — clinical decisions belong to the consultant.</div>
+        <div class="guide-card" style="margin:12px 0">
+          <h3 style="margin:0 0 6px">Consultant Upload (Demo)</h3>
+          <p style="margin:0 0 8px">Consultant chahe to khud bhi kuch upload kar sakta hai — guide, test preparation sheet ya clinic document. Demo mein file asal mein kahin nahi jati; sirf naam, type aur size check hota hai (PDF/JPG/PNG/DOCX, max 10 MB), phir scan status ke saath neeche list mein aa jata hai.</p>
+          <input type="file" id="consultantUpload" accept=".pdf,.jpg,.jpeg,.png,.docx" style="max-width:100%">
+          <button class="connect-btn" id="consultantUploadBtn" type="button">Upload (Demo)</button>
+          <div id="consultantUploadList" style="margin-top:8px"></div>
+        </div>
         <div class="guide-grid">
           <details class="guide-card" open>
             <summary>Consultant User Guide</summary>
@@ -2078,6 +2085,22 @@ function openMessages(){
 /* ================= Init: opens on Overview ================= */
 renderInbox();renderOvAppts();renderActivity();renderAppts();renderPatients();renderNotifications();renderMessagesBadge();renderWeekChart();renderCalendar();renderSync();renderWorklist();
 showScreen("overview");
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("consultantUploadBtn"),inp=document.getElementById("consultantUpload"),list=document.getElementById("consultantUploadList");
+  if(!btn||!inp||!list)return;
+  btn.addEventListener("click",function(){
+    var f=inp.files&&inp.files[0];
+    if(!f){list.innerHTML="<div>Pehle file choose karein (demo).</div>";return;}
+    var ok=/\.(pdf|jpe?g|png|docx)$/i.test(f.name),mb=f.size/1048576;
+    if(!ok||mb>10){list.innerHTML="<div>Rejected (demo): sirf PDF/JPG/PNG/DOCX, max 10 MB. File: "+f.name+" ("+mb.toFixed(2)+" MB)</div>";return;}
+    list.innerHTML="<div><b>"+f.name+"</b> ("+mb.toFixed(2)+" MB) — Scan: clean (demo) · Status: uploaded by consultant (demo, synthetic) · Approval pending</div>"+list.innerHTML;
+    if(typeof showToast==="function")showToast("Consultant upload demo: file list mein add ho gayi");
+    if(typeof addAudit==="function")addAudit("#1769e8","Consultant upload (demo)",f.name+" · scan clean (demo)");
+    inp.value="";
+  });
+})();
 </script>
 </body>
 </html>
