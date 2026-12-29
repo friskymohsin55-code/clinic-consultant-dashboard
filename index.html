@@ -1785,7 +1785,7 @@ $("patSearch").addEventListener("input",function(){patState.search=this.value;cl
 /* ================= Calendar + day off (synthetic Google Calendar design) ================= */
 var calState={year:2026,month:11,selected:"2026-12-29",connected:false};
 var dayOffs={"2026-12-31":true,"2027-01-01":true}; /* demo examples: year-end day offs */
-var calApptCounts={"2026-12-29":appointments.length,"2026-12-30":5,"2026-12-31":3,"2027-01-02":4,"2027-01-04":6};
+var calApptCounts={}; /* live API blocked: no synthetic calendar appointments shown */
 function calKey(y,m,d){return y+"-"+(m+1<10?"0":"")+(m+1)+"-"+(d<10?"0":"")+d;}
 function calLabel(key){
   var p=key.split("-"),months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
