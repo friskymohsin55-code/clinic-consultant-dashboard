@@ -555,7 +555,8 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div>
-<script>window.addEventListener("message",function(e){if(e.data==="syed-consultant-login"){document.getElementById("gateway").style.display="none";}});</script>
+<script>window.addEventListener("message",function(e){if(e.data==="syed-consultant-login"){document.getElementById("gateway").style.display="none";var lo=document.getElementById("loginOverlay");if(lo)lo.style.display="none";}});</script>
+<style>#loginOverlay{display:none!important}</style>
 <!-- Synthetic login -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
