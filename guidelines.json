@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T14:59:13.828311+00:00",
+  "updated_at": "2026-12-29T15:31:10.615212+00:00",
   "auto_publish": true,
   "approval_required": false,
   "guidelines": [
@@ -34,162 +34,6 @@
       "year": "2026"
     },
     {
-      "title": "Guideline Recommendations and Estimates of Excessive Screen Time in Children.",
-      "source": "WHO",
-      "url": "https://doi.org/10.20344/amp.24635",
-      "year": "2026"
-    },
-    {
-      "title": "WHO Guideline on GLP-1 Therapies for Treatment of Obesity in Adults-Reply.",
-      "source": "WHO",
-      "url": "https://doi.org/10.1001/jama.2026.0687",
-      "year": "2026"
-    },
-    {
-      "title": "Wearables for Physical Activity Guideline Development and Health Surveillance: Converging Research and Practice Agendas.",
-      "source": "WHO",
-      "url": "https://doi.org/10.1123/jpah.2026-0466",
-      "year": "2026"
-    },
-    {
-      "title": "NICE Guideline Review: Meningitis and meningococcal disease: recognition, diagnosis and management (NG240).",
-      "source": "NICE",
-      "url": "https://doi.org/10.1136/archdischild-2026-330773",
-      "year": "2026"
-    },
-    {
-      "title": "Guideline-Aware Multi-Branch Multi-Agent\u00a0Retrieval\u00a0for Similar\u00a0Patient Cases",
-      "source": "NICE",
-      "url": "https://doi.org/10.21203/rs.3.rs-11916879/v1",
-      "year": "2026"
-    },
-    {
-      "title": "Diabetes as cardiovascular disease: why the 2026 National Institute for Health and Care Excellence (NICE) Guideline 28 matters to cardiologists.",
-      "source": "NICE",
-      "url": "https://doi.org/10.1136/heartjnl-2026-328237",
-      "year": "2026"
-    },
-    {
-      "title": "Prescribing SGLTis and GLP-1 RAs for Patients With Type 2 Diabetes, Guideline Updates, and Longitudinal Knowledge Assessment Scores.",
-      "source": "ADA",
-      "url": "https://doi.org/10.1001/jamanetworkopen.2026.40858",
-      "year": "2026"
-    },
-    {
-      "title": "BMI Thresholds and PREVENT Equation for Asians: Appraisal of the 2026 AHA CKM Guideline.",
-      "source": "ADA",
-      "url": "https://doi.org/10.1016/j.jacasi.2026.09.031",
-      "year": "2026"
-    },
-    {
-      "title": "Implications of the 2026 Cardiovascular-Kidney-Metabolic Syndrome Guideline for GLP-1 Receptor Agonist and SGLT2 Inhibitor Eligibility Among US Adults",
-      "source": "ADA",
-      "url": "https://doi.org/10.64898/2026.10.22.26366274",
-      "year": "2026"
-    },
-    {
-      "title": "Rethinking Guideline Delivery in Nephrology: From Access to Action.",
-      "source": "KDIGO",
-      "url": "https://doi.org/10.1016/j.ekir.2026.107089",
-      "year": "2026"
-    },
-    {
-      "title": "Correction to: KDIGO 2026 Clinical Practice Guideline for Anemia in Chronic Kidney Disease (CKD): a commentary from the European Renal Best Practice (ERBP).",
-      "source": "KDIGO",
-      "url": "https://doi.org/10.1093/ndt/gfag192",
-      "year": "2026"
-    },
-    {
-      "title": "Diabetic Panvascular Disease: Pathological Mechanisms, Guideline-Directed Pharmacotherapy, and Emerging Drug Targets.",
-      "source": "KDIGO",
-      "url": "https://doi.org/10.1111/1753-0407.70313",
-      "year": "2026"
-    },
-    {
-      "title": "2026 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Antiviral Treatment for Mild to Moderate COVID-19 in Infants, Children, and Adolescents.",
-      "source": "IDSA",
-      "url": "https://doi.org/10.1093/cid/ciag616",
-      "year": "2026"
-    },
-    {
-      "title": "IDSA 2025 Guideline on the Use of Vaccines for the Prevention of Seasonal Influenza Infections in Immunocompromised Patients.",
-      "source": "IDSA",
-      "url": "https://doi.org/10.1093/cid/ciag116",
-      "year": "2026"
-    },
-    {
-      "title": "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America on the Treatment and Management of COVID-19: Baricitinib vs. Tocilizumab.",
-      "source": "IDSA",
-      "url": "https://doi.org/10.1093/cid/ciaf681",
-      "year": "2026"
-    },
-    {
-      "title": "Sulbactam-Durlobactam for Carbapenem-resistant &lt;i&gt;Acinetobacter baumannii&lt;/i&gt; in India: Does Local Molecular Epidemiology Support Current Guideline Recommendations?",
-      "source": "SCCM",
-      "url": "https://doi.org/10.5005/jp-journals-10071-25247",
-      "year": "2026"
-    },
-    {
-      "title": "Appraisal of Clinical Practice Guideline: Society of Critical Care Medicine Guidelines on Caring for Older Adults in the ICU.",
-      "source": "SCCM",
-      "url": "https://doi.org/10.1016/j.jphys.2026.05.011",
-      "year": "2026"
-    },
-    {
-      "title": "Author Response: Sulbactam-Durlobactam for Carbapenem-resistant &lt;i&gt;Acinetobacter baumannii&lt;/i&gt; in India: Does Local Molecular Epidemiology Support Current Guideline Recommendations? and Antibiotic Choice for Carbapenem-resistant &lt;i&gt;Pseudomonas aeruginosa&lt;/i&gt;: Need to Look beyond the Forest.",
-      "source": "SCCM",
-      "url": "https://doi.org/10.5005/jp-journals-10071-25258",
-      "year": "2026"
-    },
-    {
-      "title": "Trends in Intrauterine Device Use Before and After National Eligibility Guideline Changes.",
-      "source": "CDC",
-      "url": "https://doi.org/10.1097/og9.0000000000000202",
-      "year": "2026"
-    },
-    {
-      "title": "Trends and Patterns of Postoperative Opioid Exposure Among Surgical Patients After the 2016 Center for Disease Control Guideline for Prescribing Opioids.",
-      "source": "CDC",
-      "url": "https://doi.org/10.1016/j.jss.2026.07.013",
-      "year": "2026"
-    },
-    {
-      "title": "CSF Testing for Neuroinvasive West Nile Virus and Measures to Improve Guideline Adherence.",
-      "source": "CDC",
-      "url": "https://doi.org/10.1212/cpj.0000000000200634",
-      "year": "2026"
-    },
-    {
-      "title": "Urinary Tract Infection Diagnosis-A Companion to the American Academy of Pediatrics' 2026 Clinical Practice Guideline on the Diagnosis and Management of Urinary Tract Infection: Technical Report.",
-      "source": "AAP",
-      "url": "https://doi.org/10.1542/peds.2026-078566",
-      "year": "2026"
-    },
-    {
-      "title": "Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8\u00a0Days to 5\u00a0Years of Age.",
-      "source": "AAP",
-      "url": "https://doi.org/10.1542/peds.2026-078565",
-      "year": "2026"
-    },
-    {
-      "title": "New Clinical Practice Guideline from the American College of Obstetricians and Gynecologists: Cervical Ripening in Pregnancy.",
-      "source": "ACOG",
-      "url": "https://doi.org/10.1097/nmc.0000000000001159",
-      "year": "2026"
-    },
-    {
-      "title": "Divergent Blood Pressure Thresholds in Hypertensive Disorders of Pregnancy: A Narrative Review of Global Guideline Discordance and Clinical Implications.",
-      "source": "ACOG",
-      "url": "https://doi.org/10.1155/ijhy/8873687",
-      "year": "2026"
-    },
-    {
-      "title": "Guideline Concordance and Antimicrobial Stewardship in Community Pharmacy Management of Suspected Pediatric Acute Otitis Media: A Simulated Patient Study in Saudi Arabia.",
-      "source": "Saudi MOH",
-      "url": "https://doi.org/10.3390/healthcare14193255",
-      "year": "2026"
-    },
-    {
       "title": "2025 ESC Guidelines for the management of cardiovascular disease and pregnancy",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiovascular-diseases-during-pregnancy-management-of/",
@@ -211,18 +55,6 @@
       "title": "2025 ESC/EACTS Guidelines for the management of valvular heart disease",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/valvular-heart-disease/",
-      "year": "2025"
-    },
-    {
-      "title": "Alzheimer's Association Clinical Practice Guideline on the use of blood-based biomarkers in the diagnostic workup of suspected Alzheimer's disease within specialized care settings.",
-      "source": "ANA",
-      "url": "https://doi.org/10.1002/alz.70535",
-      "year": "2025"
-    },
-    {
-      "title": "Traumatic Brain Injury Guideline Implementation at a University Hospital in Saudi Arabia.",
-      "source": "Saudi MOH",
-      "url": "https://doi.org/10.3390/life15030369",
       "year": "2025"
     },
     {
@@ -271,12 +103,6 @@
       "title": "2023 ESC Guidelines for the management of endocarditis",
       "source": "ESC",
       "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/endocarditis/",
-      "year": "2023"
-    },
-    {
-      "title": "Venous Access: National Guideline and Registry Development (VANGUARD): Advancing Patient-Centered Venous Access Care Through the Development of a National Coordinated Registry Network.",
-      "source": "AACN",
-      "url": "https://doi.org/10.2196/43658",
       "year": "2023"
     }
   ]
