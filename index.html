@@ -557,7 +557,7 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
 "></iframe></div>
 <script>window.addEventListener("message",function(e){if(e.data==="syed-consultant-login"){document.getElementById("gateway").style.display="none";var lb=document.getElementById("loginBtn");if(lb)lb.click();var lo=document.getElementById("loginOverlay");if(lo)lo.style.display="none";}});</script>
 <style>#loginOverlay{display:none!important}</style>
-<script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#menuLogout");if(t){e.preventDefault();e.stopPropagation();var g=document.getElementById("gateway");if(g)g.style.display="block";}},true);</script>
+<script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#menuLogout,#pmLogout");if(t){e.preventDefault();e.stopPropagation();var g=document.getElementById("gateway");if(g)g.style.display="block";}},true);</script>
 <!-- Synthetic login -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
@@ -973,6 +973,7 @@ document.getElementById(&#x27;year&#x27;).textContent = new Date().getFullYear()
   <div class="modal">
     <h2 id="modalTitle">—</h2>
     <div class="sub" id="modalSub"></div>
+    <div id="modalToast" style="display:none;background:#07423d;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;margin:10px 0;text-align:center"></div>
     <div id="modalBody"></div>
     <div class="close-row"><button class="close-btn" id="modalClose">Close</button></div>
   </div>
@@ -1128,8 +1129,10 @@ function nowKarachi(){
 var toastTimer;
 function showToast(msg){
   var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  var mt=$("modalToast"),mo=$("modalOverlay");
+  if(mt&&mo&&mo.classList.contains("show")){mt.textContent=msg;mt.style.display="block";}else if(mt){mt.style.display="none";}
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){t.classList.remove("show");},3000);
+  toastTimer=setTimeout(function(){t.classList.remove("show");if(mt)mt.style.display="none";},4000);
 }
 function clearToast(){clearTimeout(toastTimer);$("toast").classList.remove("show");}
 function addAudit(color,title,sub){
