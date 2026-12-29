@@ -8,8 +8,8 @@ items=[]
 for src,url in SOURCES:
  try: html=fetch(url)
  except Exception as e: print(src,"fetch failed",e); continue
- for m in re.finditer(r'<(?:a|h[1-6])[^>]*(?:href="([^"]+)")?[^>]*>(.*?)</(?:a|h[1-6])>',html,re.S|re.I):
-  title=clean(m.group(2)); href=m.group(1) or url
+ for m in re.finditer(r'<h5[^>]*>(.*?)</h5>.*?<a[^>]+href="([^"]+)"',html,re.S|re.I):
+  title=clean(m.group(1)); href=m.group(2)
   if "guideline" in title.lower() and 25<len(title)<220 and re.search(r'20(2[3-9]|3\d)',title):
    if href.startswith("/"): href=re.match(r'https://[^/]+',url).group(0)+href
    items.append({"title":title,"source":src,"url":href,"year":re.search(r'20\d\d',title).group(0)})
