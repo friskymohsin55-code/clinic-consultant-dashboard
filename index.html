@@ -428,6 +428,13 @@ table{font-size:13px}th{font-size:12.5px;padding:8px 10px}td{padding:10px}
 details.guide-card summary{cursor:pointer;font-weight:800;font-size:15px;color:#16324f}
 .radio-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;font-size:13.5px;line-height:1.5}
 .radio-row input{margin-top:3px}
+/* 6-fix round (Hooru order 30 Dec): time picker clickable, action feedback */
+.digest-times{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px 26px}
+.digest-times label{font-size:12.5px;font-weight:700;color:#3c4c5e;display:flex;flex-direction:column;gap:4px}
+.digest-times input[type="time"]{position:relative;z-index:2;pointer-events:auto;min-height:40px;padding:8px 10px;border:1px solid #b9c9dc;border-radius:9px;font:inherit;font-size:14px;background:#fff;cursor:pointer}
+.action-btn.selected{outline:3px solid #1769e8;outline-offset:1px;box-shadow:0 0 0 5px rgba(23,105,232,.18);filter:saturate(1.25)}
+.action-btn.selected::after{content:"✓ selected";margin-left:auto;font-size:11.5px;font-weight:800}
+.demo-btn.blocked-file{opacity:.65;cursor:not-allowed}
 .msg-bubble{background:#e9f7f1;border:1px solid #7fc9ae;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .scan-tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
 .scan-clean{background:#e9f7f1;color:#075e43}.scan-scanning{background:#fff7e6;color:#7a5200}
@@ -1169,7 +1176,7 @@ function renderOverviewStats(){
   var unreviewed=pendingCount();
   var cards=[
    {cls:"blue",icon:"appt",title:"Cardiology OPD Today",num:appointments.filter(function(a){return a.type==="New Cardiology Consultation";}).length,sub:"New consultations today (all statuses)",go:"appointments"},
-   {cls:"sky",icon:"appt",title:"Follow-ups Today",num:appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length,sub:"Follow-up types today, incl. post-procedure & telehealth",go:"appointments"},
+   {cls:"sky",icon:"appt",title:"Follow-ups Today",num:appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length,sub:"Follow-up types today, incl. post-procedure & telehealth",go:"appointments:followup"},
    {cls:"blue",icon:"new",title:"New ECG Reports",num:catNew("ECG"),sub:"ECG in New status, awaiting review",go:"inboxcat:ECG"},
    {cls:"sky",icon:"new",title:"New Echo Reports",num:catNew("Echo"),sub:"Echo in New status, awaiting review",go:"inboxcat:Echo"},
    {cls:"peach",icon:"new",title:"New Labs",num:catNew("Labs"),sub:"Labs in New status, awaiting review",go:"inboxcat:Labs"},
@@ -1185,6 +1192,8 @@ function renderOverviewStats(){
     var go=this.getAttribute("data-go");clearToast();
     if(go.indexOf("inboxcat:")===0){inboxState.category=go.split(":")[1];showScreen("inbox");setInboxFilter("new");}
     else if(go.indexOf("inbox:")===0){inboxState.category="all";showScreen("inbox");setInboxFilter(go.split(":")[1]);}
+    else if(go==="appointments:followup"){apptState.filter="followup";showScreen("appointments");renderAppts();showToast("Follow-ups Today — sirf follow-up appointments dikh rahe hain (synthetic).");}
+    else if(go==="appointments"){apptState.filter="all";showScreen("appointments");renderAppts();}
     else showScreen(go);
   });
   renderAnalytics();renderMonitoring();renderWorklist();
@@ -1570,9 +1579,10 @@ $("downloadBtn").addEventListener("click",function(){
 var actionBtns=document.querySelectorAll(".action-btn");
 for(var ab=0;ab<actionBtns.length;ab++){
   actionBtns[ab].addEventListener("click",function(){
-    for(var j=0;j<actionBtns.length;j++)actionBtns[j].classList.remove("selected");
-    this.classList.add("selected");
+    for(var j=0;j<actionBtns.length;j++){actionBtns[j].classList.remove("selected");actionBtns[j].setAttribute("aria-pressed","false");}
+    this.classList.add("selected");this.setAttribute("aria-pressed","true");
     selectedAction=this.getAttribute("data-action");
+    showToast("Selected: "+selectedAction+" — ab Save Action dabayein (demo).");
   });
 }
 $("saveBtn").addEventListener("click",function(){
@@ -1660,6 +1670,8 @@ function showScreen(key){
   for(var i=0;i<links.length;i++)
     links[i].classList.toggle("active",links[i].getAttribute("data-screen")===key);
   clearToast();
+  if(key==="overview"){renderOverviewStats();renderCounts();}
+  if(key==="calendar")renderCalendar();
   $("pageTitle").textContent=screenMeta[key].title;
   $("pageSub").textContent=screenMeta[key].sub;
   window.scrollTo(0,0);
@@ -1696,9 +1708,9 @@ function renderActivity(){
 
 /* ================= Appointments (own search/filter state) ================= */
 function renderApptChips(){
-  var defs=[["all","All"],["scheduled","Scheduled"],["waiting","Waiting"],["inconsultation","In Consultation"],["completed","Completed"],["cancelled","Cancelled"],["noshow","No-show"]];
+  var defs=[["all","All"],["followup","Follow-ups"],["scheduled","Scheduled"],["waiting","Waiting"],["inconsultation","In Consultation"],["completed","Completed"],["cancelled","Cancelled"],["noshow","No-show"]];
   $("apptChips").innerHTML=defs.map(function(d){
-    var n=d[0]==="all"?appointments.length:appointments.filter(function(a){return a.cat===d[0];}).length;
+    var n=d[0]==="all"?appointments.length:(d[0]==="followup"?appointments.filter(function(a){return a.type.indexOf("Follow-up")>=0;}).length:appointments.filter(function(a){return a.cat===d[0];}).length);
     return "<button class='chip"+(apptState.filter===d[0]?" active":"")+"' data-afilter='"+d[0]+"' title='"+d[1]+": appointments today in this status. Count = matching rows.'>"+d[1]+" ("+n+")</button>";
   }).join("");
   var chips=document.querySelectorAll("#apptChips .chip");
@@ -1711,7 +1723,8 @@ function renderAppts(){
   var q=apptState.search.trim().toLowerCase(),shown=0,html="";
   appointments.forEach(function(a){
     var pt=patients[a.p];
-    if(apptState.filter!=="all"&&a.cat!==apptState.filter)return;
+    if(apptState.filter==="followup"){if(a.type.indexOf("Follow-up")<0)return;}
+    else if(apptState.filter!=="all"&&a.cat!==apptState.filter)return;
     if(q&&(pt.name+" "+pt.mr+" "+a.type+" "+a.reason).toLowerCase().indexOf(q)<0)return;
     shown++;
     html+="<tr><td><b>"+a.time+"</b></td><td class='patient'>"+esc(pt.name)+"</td><td>"+pt.mr+"</td><td><span class='cat-tag'>"+a.type+"</span></td><td>"+esc(a.reason)+"</td><td>"+esc(a.referral)+"</td><td><span class='pill "+a.pill+"'>"+a.status+"</span></td></tr>";
@@ -1783,7 +1796,13 @@ function renderPatDetail(){
 $("patSearch").addEventListener("input",function(){patState.search=this.value;clearToast();renderPatients();});
 
 /* ================= Calendar + day off (synthetic Google Calendar design) ================= */
-var calState={year:2026,month:11,selected:"2026-12-29",connected:false};
+function karachiTodayKey(){
+  try{
+    var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+    return p.year+"-"+p.month+"-"+p.day; /* YYYY-MM-DD in Asia/Karachi — same date the header clock shows */
+  }catch(e){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate();}
+}
+var calState=(function(){var t=karachiTodayKey(),p=t.split("-");return {year:+p[0],month:+p[1]-1,selected:t,connected:false};})();
 var dayOffs={"2026-12-31":true,"2027-01-01":true}; /* demo examples: year-end day offs */
 var calApptCounts={}; /* live API blocked: no synthetic calendar appointments shown */
 function calKey(y,m,d){return y+"-"+(m+1<10?"0":"")+(m+1)+"-"+(d<10?"0":"")+d;}
@@ -1801,7 +1820,8 @@ function renderCalendar(){
   for(var b=0;b<startDow;b++)html+="<div class='cal-day blank'></div>";
   for(var d=1;d<=days;d++){
     var key=calKey(calState.year,calState.month,d);
-    var past=key<"2026-12-29", today=key==="2026-12-29", off=!!dayOffs[key];
+    var todayKey=karachiTodayKey();
+    var past=key<todayKey, today=key===todayKey, off=!!dayOffs[key];
     var n=calApptCounts[key]||0;
     html+="<button class='cal-day"+(today?" today":"")+(off?" dayoff":"")+(past?" past":"")+(calState.selected===key?" selected":"")+"' data-calday='"+key+"'"+(past?" disabled":"")+">"+
       "<span class='dnum'>"+d+"</span>"+
@@ -1862,7 +1882,8 @@ $("calNext").addEventListener("click",function(){
   calState.month++;if(calState.month>11){calState.month=0;calState.year++;}clearToast();renderCalendar();
 });
 $("calTodayBtn").addEventListener("click",function(){
-  calState.year=2026;calState.month=11;calState.selected="2026-12-29";clearToast();renderCalendar();
+  var t=karachiTodayKey(),p=t.split("-");
+  calState.year=+p[0];calState.month=+p[1]-1;calState.selected=t;clearToast();renderCalendar();
 });
 $("gcalBtn").addEventListener("click",function(){
   calState.connected=!calState.connected;
@@ -2056,6 +2077,38 @@ var identityQueue=[
  {ref:"RPT-2611",typedMr:"MR-10428 (typed by patient)",name:"Name on upload: A. Khan (unverified)",category:"ECG",file:"JPG",when:"Today, 09:58 AM",reason:"Typed MR does not match any verified patient record (possible digit swap).",reportRef:"RPT-2611",attachTo:0},
  {ref:"RPT-2612",typedMr:"MR-10712",name:"Name on upload: F. Noor (unverified)",category:"Labs",file:"DOCX",when:"Today, 10:05 AM",reason:"MR matches a record but the name on the upload does not match that record.",reportRef:"RPT-2612",attachTo:4}
 ];
+/* Demo state persistence: read messages + confirmed attaches survive re-login/reload,
+   so unread badge and Exceptions count never reset/stale (synthetic demo only). */
+var DEMO_STATE_KEY="clinicDemoStateV1";
+function persistDemoState(){
+  try{
+    var attached=JSON.parse(localStorage.getItem(DEMO_STATE_KEY)||"{}").attached||[];
+    ["RPT-2604","RPT-2611","RPT-2612"].forEach(function(ref){
+      if(!identityQueue.some(function(q){return q.ref===ref;})&&attached.indexOf(ref)<0)attached.push(ref);
+    });
+    localStorage.setItem(DEMO_STATE_KEY,JSON.stringify({
+      readMsgs:messages.map(function(m,i){return m.read?i:-1;}).filter(function(i){return i>=0;}),
+      attached:attached
+    }));
+  }catch(e){}
+}
+(function restoreDemoState(){
+  try{
+    var s=JSON.parse(localStorage.getItem(DEMO_STATE_KEY)||"{}");
+    (s.readMsgs||[]).forEach(function(i){if(messages[i])messages[i].read=true;});
+    (s.attached||[]).forEach(function(ref){
+      var qi=-1;identityQueue.forEach(function(q,i){if(q.ref===ref)qi=i;});
+      if(qi<0)return;
+      var q=identityQueue[qi],pt=patients[q.attachTo];
+      identityQueue.splice(qi,1);
+      var r=reports.filter(function(x){return x.ref===q.reportRef;})[0];
+      if(r){
+        r.p=q.attachTo;r.cat="new";r.backend="received-confirmed";r.identityHeld=false;
+        if(!pt.hist.some(function(h){return h[0]===r.ref;}))pt.hist.unshift([r.ref,r.category,r.receivedFull,"Awaiting Review"]);
+      }
+    });
+  }catch(e){}
+})();
 function renderIdentityQueue(){
   var el=$("identityQueue");if(!el)return;
   var rows=identityQueue.length?identityQueue.map(function(q,i){
@@ -2066,16 +2119,32 @@ function renderIdentityQueue(){
   for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){
     var q=identityQueue[+this.getAttribute("data-identity")];if(!q)return;
     var pt=patients[q.attachTo];
-    identityQueue.splice(identityQueue.indexOf(q),1);
-    var r=reports.filter(function(x){return x.ref===q.reportRef;})[0];
-    if(r){
-      r.p=q.attachTo;r.cat="new";r.backend="received-confirmed";r.identityHeld=false;
-      if(!pt.hist.some(function(h){return h[0]===r.ref;}))pt.hist.unshift([r.ref,r.category,r.receivedFull,"Awaiting Review"]);
-      else pt.hist.forEach(function(h){if(h[0]===r.ref)h[3]="Awaiting Review";});
-    }
-    addAudit("#0d9d63","Identity confirmed — report attached (demo)",q.ref+" attached to "+pt.name+" · "+pt.mr+" by "+CONSULTANT+" after identity confirmation");
-    renderInbox();renderPatients();renderPatDetail();if(current&&current.ref===q.ref)openReport(current,false);
-    showToast("Demo: "+q.ref+" identity confirmed and attached to "+pt.name+" ("+pt.mr+"). Audit entry recorded.");
+    /* Confirmation modal lazmi — ek click par attach nahi hota */
+    openModal("Confirm identity & attach?",
+     q.ref+" ko verified patient record se attach karne se pehle confirmation lazmi hai (demo).",
+     "<p style='font-size:13.5px;line-height:1.6'>Report: <b>"+q.ref+" · "+esc(q.category)+" ("+q.file+")</b><br>"+
+     "Upload par naam: "+esc(q.name)+"<br>Typed MR: "+esc(q.typedMr)+"<br>Wajah queue mein: "+esc(q.reason)+"</p>"+
+     "<p style='font-size:13.5px;line-height:1.6'>Attach hoga: <b>"+esc(pt.name)+" · "+pt.mr+"</b> (verified record). Galat patient par attach ho jaye to report ghalat record mein chali jayegi — sirf tab confirm karein jab identity pakki verify ho.</p>"+
+     "<div class='close-row' style='display:flex;justify-content:flex-end;gap:8px;margin-top:14px'><button class='demo-btn' id='identityCancel'>Cancel — attach mat karo</button><button class='demo-btn primary' id='identityConfirm'>Yes, identity confirm hai — attach karo (demo)</button></div>");
+    $("identityCancel").addEventListener("click",function(){
+      $("modalOverlay").classList.remove("show");
+      showToast("Cancel — "+q.ref+" identity queue mein hi raha, attach nahi hua.");
+    });
+    $("identityConfirm").addEventListener("click",function(){
+      $("modalOverlay").classList.remove("show");
+      if(identityQueue.indexOf(q)<0)return;
+      identityQueue.splice(identityQueue.indexOf(q),1);
+      var r=reports.filter(function(x){return x.ref===q.reportRef;})[0];
+      if(r){
+        r.p=q.attachTo;r.cat="new";r.backend="received-confirmed";r.identityHeld=false;
+        if(!pt.hist.some(function(h){return h[0]===r.ref;}))pt.hist.unshift([r.ref,r.category,r.receivedFull,"Awaiting Review"]);
+        else pt.hist.forEach(function(h){if(h[0]===r.ref)h[3]="Awaiting Review";});
+      }
+      persistDemoState();
+      addAudit("#0d9d63","Identity confirmed — report attached (demo)",q.ref+" attached to "+pt.name+" · "+pt.mr+" by "+CONSULTANT+" after identity confirmation");
+      renderInbox();renderOverviewStats();renderCounts();renderIdentityQueue();renderPatients();renderPatDetail();if(current&&current.ref===q.ref)openReport(current,false);
+      showToast("Demo: "+q.ref+" identity confirmed and attached to "+pt.name+" ("+pt.mr+"). Exceptions ab "+countCat("exceptions")+" reh gaye. Audit entry recorded.");
+    });
   });
 }
 /* A3: report file preview + scan status (safe preview states) */
@@ -2101,7 +2170,9 @@ function renderFileSafety(){
   el.innerHTML="<div class='info-box'><b>File preview &amp; scan status (demo)</b>"+(isHeld(r)?"<p style='font-size:13px;margin:0 0 8px'><b>Identity check — not attached:</b> file preview examples below are synthetic design states only; this held report is not linked to any patient.</p>":"")+cur+
    "<table class='file-table'><tr><th>Type</th><th>Example (synthetic)</th><th>Scan status</th><th>Preview rule</th></tr>"+
    examples.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+scanTag(x[2])+"</td><td>"+x[3]+"</td></tr>";}).join("")+
-   "</table><div style='margin-top:8px'><button class='demo-btn' disabled>Open unsafe file (blocked)</button> <small>Unsafe or unscanned files can never be opened from the dashboard.</small></div></div>";
+   "</table><div style='margin-top:8px'><button class='demo-btn blocked-file' id='unsafeFileBtn' aria-disabled='true'>Open unsafe file (blocked)</button> <small>Unsafe or unscanned files can never be opened from the dashboard.</small></div></div>";
+  var ub=$("unsafeFileBtn");
+  if(ub)ub.addEventListener("click",function(){showToast("Blocked: unsafe file dashboard se kabhi nahi khulta — scan rejected hai, file open nahi hui.");});
 }
 /* A6: cardiology worklist + consultant-recorded EF / ECG summary */
 var cardioSummary=[
@@ -2150,10 +2221,14 @@ function openSettings(){
    "<h3 style='margin:16px 0 4px;font-size:15px'>Report Notifications (WhatsApp)</h3>"+
    "<p style='font-size:13px;line-height:1.55;color:#3c4c5e;margin:0 0 6px'>Har report par alag notification <b>default band</b> hai — 1000 patients ki har report consultant ko pareshan karegi. Apni setting choose karein:</p>"+
    "<label class='radio-row'><input type='radio' name='notifMode' value='instant'"+(m.mode==="instant"?" checked":"")+"><span><b>Instant</b> — har nayi report par foran notification.</span></label>"+
-   "<label class='radio-row'><input type='radio' name='notifMode' value='digest'"+(m.mode==="digest"?" checked":"")+"><span><b>Digest</b> — din mein 2 dafa summary (default 09:00 aur 17:00, Asia/Karachi). Apne time bhi set kar sakte hain:<br><input type='time' id='digestT1' value='"+m.times[0]+"'> <input type='time' id='digestT2' value='"+m.times[1]+"'></span></label>"+
+   "<label class='radio-row'><input type='radio' name='notifMode' value='digest'"+(m.mode==="digest"?" checked":"")+"><span><b>Digest</b> — din mein 2 dafa summary (default 09:00 aur 17:00, Asia/Karachi). Apne time bhi set kar sakte hain:</span></label>"+
+   "<div class='digest-times'><label>Digest time 1<input type='time' id='digestT1' value='"+m.times[0]+"'></label><label>Digest time 2<input type='time' id='digestT2' value='"+m.times[1]+"'></label></div>"+
    "<label class='radio-row'><input type='radio' name='notifMode' value='off'"+(m.mode==="off"?" checked":"")+"><span><b>Off</b> — koi report notification nahi; dashboard mein sab dikhega.</span></label>"+
    "<label class='radio-row'><input type='checkbox' id='urgentInstant'"+(m.urgentInstant?" checked":"")+"><span><b>Urgent reports hamesha foran</b> — consultant-flagged urgent par digest/off ke bawajood instant notification.</span></label>"+
    "<div class='close-row' style='display:flex;justify-content:flex-end;margin-top:12px'><button class='demo-btn primary' id='notifSave'>Save notification setting (demo)</button></div>");
+  ["digestT1","digestT2"].forEach(function(id){var el=$(id);if(!el)return;
+    el.addEventListener("click",function(e){e.stopPropagation();if(el.showPicker){try{el.showPicker();}catch(err){}}});
+  });
   $("notifSave").addEventListener("click",function(){
     var sel=document.querySelector("input[name='notifMode']:checked");
     notifSettings.mode=sel?sel.value:"digest";
@@ -2195,7 +2270,7 @@ function openMessages(){
   var readBtns=document.querySelectorAll("[data-readmsg]");
   for(var rb=0;rb<readBtns.length;rb++)readBtns[rb].addEventListener("click",function(){
     var i=+this.getAttribute("data-readmsg");if(!messages[i]||messages[i].read)return;
-    messages[i].read=true;renderMessagesBadge();
+    messages[i].read=true;persistDemoState();renderMessagesBadge();
     var item=$("msgItem"+i);
     if(item){var sm=item.querySelector("small");if(sm)sm.textContent=messages[i].when+" · read";this.remove();}
     var uc=$("msgUnreadCount");if(uc)uc.textContent=unreadMessageCount();
